@@ -6,11 +6,15 @@ export default function MobileDock() {
   const [visivel, setVisivel] = useState(false)
 
   useEffect(() => {
+    // some na agenda e no rodapé (que já tem o próprio botão), para não cobrir nada
     const agenda = document.getElementById('agenda')
+    const rodape = document.getElementById('rodape')
     const fn = () => {
-      const r = agenda?.getBoundingClientRect()
-      const naAgenda = r && r.top < window.innerHeight * 0.85 && r.bottom > 0
-      setVisivel(window.scrollY > window.innerHeight * 0.6 && !naAgenda)
+      const a = agenda?.getBoundingClientRect()
+      const r = rodape?.getBoundingClientRect()
+      const naAgenda = a && a.top < window.innerHeight * 0.85 && a.bottom > 0
+      const noRodape = r && r.top < window.innerHeight
+      setVisivel(window.scrollY > window.innerHeight * 0.6 && !naAgenda && !noRodape)
     }
     fn()
     window.addEventListener('scroll', fn, { passive: true })

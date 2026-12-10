@@ -1,34 +1,43 @@
-import { HORARIOS } from '../../../data/site'
-import { horarioEncerrado, horarioOcupado, mesmoDia, hoje } from '../../../lib/agenda'
-import { MESES } from '../../../lib/format'
+import { ACRESCIMO_NOTURNO } from '../../../data/site'
+import { agruparPorPeriodo, hoje, horariosLivres, mesmoDia } from '../../../lib/agenda'
+import { brl, MESES } from '../../../lib/format'
 
-export default function PassoHorario({ data, ocupados, onEscolher, onVoltar }) {
+/** Passo 3: só os horários em que o procedimento cabe inteiro, separados por período. */
+export default function PassoHorario({ data, procedimento, compromissos, onEscolher, onVoltar }) {
   const ehHoje = mesmoDia(data, hoje())
+  const grupos = agruparPorPeriodo(horariosLivres(data, procedimento.duracao, compromissos))
+
   return (
     <>
-      <h3 className="mb-5 mt-1 font-serif text-[clamp(1.9rem,4vw,2.4rem)] font-normal leading-tight">
+      <h3 className="mb-1 mt-1 font-serif text-[clamp(1.6rem,3.6vw,2.1rem)] font-medium leading-tight">
         Que horas, <i className="text-nude">{ehHoje ? 'hoje' : `${data.getDate()} de ${MESES[data.getMonth()]}`}</i>?
       </h3>
-      <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
-        {HORARIOS.map((h) => {
-          const encerrado = horarioEncerrado(data, h)
-          const ocupado = !encerrado && horarioOcupado(data, h, ocupados)
-          const bloqueado = encerrado || ocupado
-          const status = encerrado ? 'encerrado' : ocupado ? 'ocupado' : 'livre'
-          return (
-            <button
-              key={h}
-              type="button"
-              disabled={bloqueado}
-              onClick={() => onEscolher(h)}
-              aria-label={`${h}, ${status}`}
-              className="min-h-[60px] rounded-2xl border border-hair bg-cream/[0.03] text-[1.15rem] font-semibold tabular-nums text-cream transition-all hover:border-gold-light hover:bg-gold-light/10 disabled:cursor-not-allowed disabled:line-through disabled:opacity-30 disabled:hover:border-hair disabled:hover:bg-transparent"
-            >
-              {h}
-              <small className="block text-[0.74rem] font-normal tracking-wide text-mute">{status}</small>
-            </button>
-          )
-        })}
+      <p className="m-0 mb-5 text-[0.95rem] text-mute">Aparecem só os horários livres para {procedimento.nome.toLowerCase()}.</p>
+
+      {grupos.length === 0 && <p className="text-mute">Este dia não tem mais horários livres. Escolha outro dia no calendário.</p>}
+
+      <div className="flex flex-col gap-5">
+        {grupos.map((g) => (
+          <div key={g.nome}>
+            <h4 className="m-0 mb-2 text-[0.95rem] font-semibold text-nude">
+              {g.nome}
+              {g.nome === 'Noite' && <span className="font-normal text-mute"> · acréscimo de {brl(ACRESCIMO_NOTURNO.valor)}</span>}
+            </h4>
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-2.5">
+              {g.itens.map((s) => (
+                <button
+                  key={s.horario}
+                  type="button"
+                  onClick={() => onEscolher(s.horario)}
+                  aria-label={`${s.horario}${s.noturno ? `, com acréscimo de ${brl(ACRESCIMO_NOTURNO.valor)}` : ''}`}
+                  className="min-h-[56px] rounded-2xl border border-hair bg-cream/[0.04] text-[1.15rem] font-semibold tabular-nums text-cream transition-all hover:border-gold-light hover:bg-gold-light/10"
+                >
+                  {s.horario}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
       <button type="button" className="link-voltar" onClick={onVoltar}>← Trocar o dia</button>
     </>

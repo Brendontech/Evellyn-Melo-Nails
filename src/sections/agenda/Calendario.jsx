@@ -5,18 +5,18 @@ import { temaDoMes } from '../../data/temas'
 import { chaveData, diaDisponivel, diasAte, gradeDoMes, hoje, mesmoDia } from '../../lib/agenda'
 import { DIAS_CURTOS, MESES, pad } from '../../lib/format'
 
-function Mes({ ano, mes, ocupados, selecionado, onEscolher }) {
+function Mes({ ano, mes, compromissos, duracao, selecionado, onEscolher }) {
   const tema = temaDoMes(mes)
   const h = hoje()
   return (
     <div className="w-full shrink-0">
       <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
         {DIAS_CURTOS.map((d) => (
-          <div key={d} className="pb-1.5 text-center font-caps text-[0.82rem] tracking-[0.06em] text-mute sm:text-[0.76rem] sm:tracking-[0.14em]">{d}</div>
+          <div key={d} className="pb-1.5 text-center font-sans text-[0.78rem] font-semibold tracking-[0.04em] text-mute sm:text-[0.82rem]">{d}</div>
         ))}
         {gradeDoMes(ano, mes).map((data, i) => {
           if (!data) return <span key={`v${i}`} aria-hidden="true" />
-          const livre = diaDisponivel(data, ocupados)
+          const livre = diaDisponivel(data, duracao, compromissos)
           const comemorativa = tema.datas[data.getDate()]
           const sel = mesmoDia(data, selecionado)
           const ehHoje = mesmoDia(data, h)
@@ -32,9 +32,9 @@ function Mes({ ano, mes, ocupados, selecionado, onEscolher }) {
               className={[
                 'relative aspect-square rounded-full border text-[1rem] font-medium tabular-nums transition-all duration-300 sm:text-[1.1rem]',
                 sel
-                  ? 'border-transparent bg-gold-btn font-semibold text-ink'
+                  ? 'border-transparent bg-gold-light font-semibold text-ink'
                   : livre
-                    ? 'border-gold-light/20 bg-cream/[0.045] text-cream hover:scale-[1.08] hover:border-gold-light hover:shadow-[0_0_22px_-6px_#e3b57c]'
+                    ? 'border-lavanda/30 bg-cream/[0.06] text-cream hover:scale-[1.08] hover:border-gold-light hover:shadow-[0_0_22px_-6px_#e3c088]'
                     : 'cursor-not-allowed border-transparent text-mute/30',
                 ehHoje && !sel ? 'text-gold-light! ring-1 ring-gold-light/70' : '',
               ].join(' ')}
@@ -51,7 +51,7 @@ function Mes({ ano, mes, ocupados, selecionado, onEscolher }) {
   )
 }
 
-export default function Calendario({ indice, setIndice, ocupados, selecionado, onEscolher }) {
+export default function Calendario({ indice, setIndice, compromissos, duracao, selecionado, onEscolher }) {
   const toque = useRef(null)
   const atual = MESES_AGENDA[indice]
   const tema = temaDoMes(atual.mes)
@@ -59,10 +59,10 @@ export default function Calendario({ indice, setIndice, ocupados, selecionado, o
   const faltam = tema.destaque ? diasAte(new Date(atual.ano, atual.mes, tema.destaque.dia)) : null
 
   return (
-    <div className="relative min-w-0 overflow-hidden rounded-[18px] border border-hair bg-linear-to-b from-ink-3 to-ink-2 shadow-[0_40px_80px_-40px_#000] sm:rounded-[22px]">
+    <div className="relative min-w-0 overflow-hidden rounded-[18px] border border-hair bg-linear-to-b from-ink-3 to-ink-2 shadow-[0_40px_80px_-40px_#0d090e] sm:rounded-[22px]">
       {/* Cena do mês */}
       <div className="relative h-[170px] overflow-hidden transition-[background] duration-1000 sm:h-[220px]" style={{ background: tema.ceu }}>
-        <SeasonScene key={tema.cena} cena={tema.cena} />
+        <SeasonScene key={`${atual.mes}-${tema.cena}`} cena={tema.cena} cores={tema.cores} />
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-b from-transparent to-black/70 p-4 sm:px-6 sm:py-5">
           <h3 className="m-0 font-accent text-[clamp(2.3rem,6vw,3.4rem)] font-normal capitalize italic leading-[0.9] text-cream drop-shadow-[0_2px_12px_rgba(0,0,0,.6)]">{MESES[atual.mes]}</h3>
           {tema.destaque && (
@@ -70,7 +70,7 @@ export default function Calendario({ indice, setIndice, ocupados, selecionado, o
               <b className="block font-caps text-[0.76rem] font-semibold tracking-[0.14em] sm:text-[0.82rem]" style={{ color: tema.cor }}>
                 {tema.destaque.nome} · {pad(tema.destaque.dia)}/{pad(atual.mes + 1)}
               </b>
-              <strong className="font-serif text-[1.25rem] font-normal sm:text-[1.6rem]">
+              <strong className="font-sans text-[1.15rem] font-semibold sm:text-[1.4rem]">
                 {faltam > 0 ? `faltam ${faltam} dias` : faltam === 0 ? 'é hoje' : 'já passou'}
               </strong>
               {SINAL_PIX.meses.includes(atual.mes) && <span className="block text-mute">Sinal de {SINAL_PIX.porcentagem}% via PIX</span>}
@@ -90,7 +90,7 @@ export default function Calendario({ indice, setIndice, ocupados, selecionado, o
                 type="button"
                 onClick={() => ir(i)}
                 className={`rounded-full border px-2.5 py-2 font-caps text-[0.78rem] tracking-[0.12em] transition-all duration-300 sm:px-3.5 sm:tracking-[0.2em] ${
-                  i === indice ? 'border-gold-btn bg-gold-btn text-ink' : 'border-hair text-mute hover:text-cream'
+                  i === indice ? 'border-gold-light bg-gold-light text-ink' : 'border-hair text-mute hover:text-cream'
                 }`}
               >
                 {MESES[m.mes].slice(0, 3).toUpperCase()}
@@ -114,14 +114,14 @@ export default function Calendario({ indice, setIndice, ocupados, selecionado, o
         >
           <div className="flex transition-transform duration-700 [transition-timing-function:cubic-bezier(.7,0,.2,1)]" style={{ transform: `translateX(-${indice * 100}%)` }}>
             {MESES_AGENDA.map((m) => (
-              <Mes key={`${m.ano}-${m.mes}`} {...m} ocupados={ocupados} selecionado={selecionado} onEscolher={onEscolher} />
+              <Mes key={`${m.ano}-${m.mes}`} {...m} compromissos={compromissos} duracao={duracao} selecionado={selecionado} onEscolher={onEscolher} />
             ))}
           </div>
         </div>
 
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[0.84rem] text-mute">
           <span className="flex items-center gap-2"><i className="h-3 w-3 rounded-full border border-gold-light/30 bg-cream/10" />Dia livre</span>
-          <span className="flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-gold-btn" />Seu dia</span>
+          <span className="flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-gold-light" />Seu dia</span>
           <span className="flex items-center gap-2"><i className="h-3 w-3 rounded-full" style={{ background: tema.cor }} />Data comemorativa</span>
         </div>
         <p className="mb-0 mt-3 flex items-center justify-center gap-3 text-[0.84rem] text-mute">

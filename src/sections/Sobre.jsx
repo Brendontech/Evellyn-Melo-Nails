@@ -46,9 +46,9 @@ export default function Sobre() {
             Cada mão que sai daqui leva uma peça única, feita com tempo e cuidado.
           </p>
           <p className="m-0 max-w-[52ch] text-mute">
-            Sou a Evellyn, designer de unhas em Presidente Olegário. Trabalho com alongamento, manutenção e nail art à mão livre. Atendo com hora marcada, material esterilizado e foco total em você.
+            Sou a Evellyn Melo, profissional de unhas em gel em Presidente Olegário. Trabalho com alongamento no molde, banho em gel, manutenções e esmaltação em gel, sempre com cuidado com a saúde da sua unha, material esterilizado e hora marcada.
           </p>
-          <div className="mt-10 grid grid-cols-3 gap-3 border-t border-hair pt-8 sm:gap-4">
+          <div className="mt-10 grid grid-cols-3 gap-3 border-t border-hair pt-8 text-center sm:gap-4 lg:text-left">
             <Numero valor={SITE.anosProfissao} prefixo="+" linha1="Anos de" linha2="profissão" />
             <Numero valor={SITE.totalTecnicas} sufixo="+" linha1="Técnicas" linha2="avançadas" />
             <div>

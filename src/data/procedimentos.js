@@ -1,21 +1,70 @@
-// Procedimentos oferecidos. Valores e tempos são [EXEMPLO] até a Evellyn confirmar.
-// duracao em minutos; aPartirDe mostra "a partir de" antes do preço.
+// Tabela de procedimentos (do maior para o menor valor), adicionais e políticas.
+// duracao em minutos.
 
-export const TECNICAS = [
-  'Fibra de vidro',
-  'Molde F1',
-  'Gel na tips',
-  'Banho de gel',
-  'Blindagem',
-  'Esmaltação em gel',
-  'Nail art à mão livre',
-]
+const INCLUSO_PADRAO = ['Decoração simples', 'Cuidados com a cutícula']
 
 export const PROCEDIMENTOS = [
-  { id: 'fibra', nome: 'Alongamento em fibra de vidro', descricao: 'Unha longa, fina e resistente', duracao: 150, preco: 150 },
-  { id: 'f1', nome: 'Alongamento no molde F1', descricao: 'Formato perfeito em menos tempo', duracao: 150, preco: 140 },
-  { id: 'manutencao', nome: 'Manutenção', descricao: 'Para quem já tem alongamento', duracao: 120, preco: 100 },
-  { id: 'banho', nome: 'Banho de gel', descricao: 'Fortalece e protege a unha natural', duracao: 90, preco: 90 },
-  { id: 'esmaltacao', nome: 'Esmaltação em gel', descricao: 'Brilho e cor por até 3 semanas', duracao: 60, preco: 60 },
-  { id: 'nailart', nome: 'Nail art à mão livre', descricao: 'Desenho exclusivo, valor por unha', duracao: 30, preco: 15, aPartirDe: true },
+  {
+    id: 'alongamento',
+    nome: 'Alongamento no molde',
+    descricao: 'Aplicação do gel sobre molde para alongar a unha com formato e espessura sob medida.',
+    inclui: ['Preparação e modelagem no molde', ...INCLUSO_PADRAO],
+    duracao: 120,
+    preco: 150,
+  },
+  {
+    id: 'manutencao-alongamento',
+    nome: 'Manutenção do alongamento',
+    descricao: 'Preenchimento do crescimento, ajuste do formato e nova esmaltação.',
+    inclui: ['Reposição do gel no crescimento', ...INCLUSO_PADRAO],
+    duracao: 90,
+    preco: 110,
+  },
+  {
+    id: 'banho-gel',
+    nome: 'Banho em gel',
+    descricao: 'Camada de gel sobre a unha natural para deixá-la mais forte e resistente, sem alongar.',
+    inclui: ['Fortalecimento da unha natural', ...INCLUSO_PADRAO],
+    duracao: 90,
+    preco: 100,
+  },
+  {
+    id: 'manutencao-banho',
+    nome: 'Manutenção do banho em gel',
+    descricao: 'Reposição do gel no crescimento e nova finalização.',
+    inclui: ['Reposição do gel no crescimento', ...INCLUSO_PADRAO],
+    duracao: 90,
+    preco: 90,
+  },
+  {
+    id: 'esmaltacao',
+    nome: 'Esmaltação em gel',
+    descricao: 'Esmaltação com acabamento em gel, brilho e maior durabilidade.',
+    inclui: INCLUSO_PADRAO,
+    duracao: 60,
+    preco: 70,
+  },
+]
+
+export const ADICIONAIS = [
+  { nome: 'Remoção', preco: 50 },
+  { nome: 'Decoração elaborada', preco: 20 },
+  { nome: 'Decoração muito elaborada', preco: 30 },
+  { nome: 'Unha que cai (por unha)', preco: 10 },
+  { nome: 'Atendimento a partir das 18h', preco: 10 },
+]
+
+export const AVISOS = [
+  'Todos os procedimentos incluem decoração simples e cuidados com a cutícula.',
+  'Decorações mais elaboradas têm valor adicional e podem precisar de mais tempo.',
+  'Manutenção: até 30 dias da aplicação é cobrado o valor da manutenção. Depois de 30 dias, é considerado o valor de uma nova aplicação.',
+]
+
+// Faixa de diferenciais logo abaixo do início.
+export const DIFERENCIAIS = [
+  { icone: 'diamante', titulo: 'Técnica e qualidade' },
+  { icone: 'flor', titulo: 'Durabilidade superior' },
+  { icone: 'coracao', titulo: 'Cuidado e saúde da unha' },
+  { icone: 'agenda', titulo: 'Agendamento online' },
+  { icone: 'coroa', titulo: 'Atendimento personalizado' },
 ]

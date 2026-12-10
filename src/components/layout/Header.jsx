@@ -3,9 +3,10 @@ import Logo from '../ui/Logo'
 import MobileMenu from './MobileMenu'
 
 export const LINKS = [
+  { href: '#procedimentos', label: 'Procedimentos' },
   { href: '#trabalhos', label: 'Trabalhos' },
-  { href: '#tecnicas', label: 'Técnicas' },
   { href: '#sobre', label: 'Sobre' },
+  { href: '#manual', label: 'Manual' },
 ]
 
 export default function Header() {
@@ -33,13 +34,13 @@ export default function Header() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-[75] pt-[env(safe-area-inset-top,0px)] transition-colors duration-500 ${
-          solido || menu ? 'border-b border-hair bg-ink/75 backdrop-blur-xl' : ''
+          solido || menu ? 'border-b border-hair bg-ink/80 backdrop-blur-xl' : ''
         }`}
       >
         <div className="container-site flex h-[68px] items-center justify-between lg:h-[76px]">
-          <a href="#inicio" className="flex items-center gap-3" aria-label="Evellyn Melo, início">
+          <a href="#inicio" className="flex items-center gap-3" aria-label="Universe Nails, início">
             {/* só o monograma: o nome já aparece grande no início da página */}
-            <Logo tipo="monograma" className="w-9! lg:w-10!" alt="" />
+            <Logo className="w-9 lg:w-10" alt="" />
           </a>
 
           <nav aria-label="Seções" className="hidden items-center gap-8 lg:flex">

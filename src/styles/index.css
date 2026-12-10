@@ -2,29 +2,42 @@
 
 /* ============ Tema (cores, fontes, breakpoints) ============ */
 @theme {
-  --color-ink: #070605;
-  --color-ink-2: #0f0c0a;
-  --color-ink-3: #18130f;
-  --color-cream: #f6ecdf;
-  --color-mute: #d2c4b3;
-  --color-nude: #e7c3ad;
-  --color-gold: #d8a86c;
-  --color-gold-deep: #8b5a2b;
-  --color-gold-light: #e3b57c;
-  --color-gold-pale: #fff0d4;
-  --color-gold-btn: #e6c393;
-  --color-hair: rgba(230, 190, 140, 0.18);
+  /* Identidade Universe Nails · direção A (noite ameixa).
+     Fundo ameixa profunda, textos em marfim, lavanda nos destaques, dourado metálico nos acabamentos. */
+  --color-ink: #211923;      /* ameixa profunda: fundo */
+  --color-ink-2: #2a202d;    /* ameixa um tom acima: faixas e cartões */
+  --color-ink-3: #342839;    /* ameixa mais clara: cartões em destaque */
+  --color-cream: #F4F0EC;    /* marfim: texto principal */
+  --color-mute: #cfc3cc;     /* lavanda clara: texto de apoio (contraste alto sobre ameixa) */
+  --color-nude: #d3c4d8;     /* lavanda para palavras em itálico */
+  --color-lavanda: #A99AAF;  /* lavanda acinzentada */
+  --color-nude-frio: #DED4D0;
+  --color-champagne: #A99B89;
+  --color-gold: #c9a063;
+  --color-gold-deep: #8a6128;
+  --color-gold-light: #e3c088;
+  --color-gold-pale: #f6e3b8;
+  --color-gold-btn: #e3c088;
+  --color-hair: rgba(201, 184, 207, 0.2);
   --color-season: var(--season);
 
-  /* Títulos: Marcellus (romana clássica de traço uniforme, mesma família visual do logo).
+  /* Marca e títulos: Cinzel (mesmo desenho clássico do monograma).
      Destaques em itálico: Lora (itálico encorpado, fácil de ler).
-     Texto: Nunito Sans (letras abertas e altas, ótima leitura para público mais velho). */
-  --font-serif: Marcellus, 'Trajan Pro', Georgia, serif;
-  --font-caps: Marcellus, 'Trajan Pro', Georgia, serif;
+     Texto: Montserrat (letra limpa e aberta; nunca abaixo de 16px no celular). */
+  --font-serif: Cinzel, 'Trajan Pro', Georgia, serif;
+  --font-caps: Cinzel, 'Trajan Pro', Georgia, serif;
   --font-accent: Lora, Georgia, serif;
-  --font-sans: 'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: Montserrat, 'Segoe UI', system-ui, sans-serif;
 
   --tracking-label: 0.16em;
+
+  /* Escala de respiro: os mesmos espaços em todo o site para manter o ritmo.
+     respiro     = entre blocos (ex.: topo do rodapé → logo → botão → informações)
+     respiro-sm  = entre itens de um mesmo bloco
+     respiro-lg  = respiro no computador */
+  --spacing-respiro-sm: 1.5rem;
+  --spacing-respiro: 2.5rem;
+  --spacing-respiro-lg: 3.5rem;
   --breakpoint-xs: 380px;
 }
 
@@ -32,19 +45,20 @@
 @layer base {
   :root {
     --season: #ff8a3d;
-    --foil: linear-gradient(105deg, #8b5a2b 0%, #e3b57c 22%, #fff0d4 36%, #e3b57c 50%, #8b5a2b 68%, #e3b57c 84%, #fff0d4 100%);
+    --foil: linear-gradient(105deg, #8a6128 0%, #c9a063 22%, #f6e3b8 36%, #c9a063 50%, #8a6128 68%, #c9a063 84%, #f6e3b8 100%);
+    --ouro-botao: linear-gradient(115deg, #a77a3d 0%, #d9b277 30%, #f3ddb0 50%, #d4a86a 72%, #a77a3d 100%);
     color-scheme: dark;
   }
   html { -webkit-text-size-adjust: 100%; } /* rolagem suave feita em JS: src/lib/scroll.js */
   body {
     @apply bg-ink text-cream font-sans antialiased;
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.7;
     overflow-x: hidden;
   }
   body.travado { overflow: hidden; }
-  ::selection { background: #d8a86c; color: #070605; }
-  :focus-visible { outline: 2px solid #fff0d4; outline-offset: 4px; }
+  ::selection { background: #c9a063; color: #211923; }
+  :focus-visible { outline: 2px solid #f6e3b8; outline-offset: 4px; }
   section[id] { scroll-margin-top: 84px; }
   img { max-width: 100%; }
   /* todo itálico do site usa a fonte de destaque, mais legível */
@@ -71,17 +85,18 @@
   /* Botões: base comum */
   .btn-primario,
   .btn-secundario {
-    @apply relative inline-flex min-h-[60px] items-center gap-4 rounded-full font-sans text-[0.95rem] font-semibold uppercase tracking-[0.14em] no-underline transition-all duration-300;
+    @apply relative inline-flex min-h-[60px] items-center gap-4 rounded-full font-sans text-[0.95rem] font-semibold uppercase tracking-[0.1em] no-underline transition-all duration-300;
   }
   .btn-primario:disabled,
   .btn-secundario:disabled { @apply cursor-not-allowed opacity-40; }
 
   /* Principal: champanhe sólido + círculo escuro com a seta */
   .btn-primario {
-    @apply justify-between bg-gold-btn py-2 pl-2 pr-2 text-ink;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 18px 40px -22px rgba(230, 195, 147, 0.7);
+    @apply justify-between py-2 pl-2 pr-2 text-ink;
+    background: var(--ouro-botao);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 18px 40px -22px rgba(227, 192, 136, 0.6);
   }
-  .btn-primario:hover:not(:disabled) { @apply bg-gold-pale; }
+  .btn-primario:hover:not(:disabled) { filter: brightness(1.06); }
   /* texto centralizado no botão: o recuo à esquerda tem a mesma largura do círculo da seta */
   .btn-primario > .btn-texto { flex: 1; text-align: center; padding-left: 2.75rem; }
   .btn-secundario > .btn-texto { text-align: center; }
@@ -105,11 +120,11 @@
   .link-voltar { @apply mt-3 inline-flex min-h-[44px] items-center gap-2 text-[0.95rem] text-mute underline underline-offset-4 hover:text-cream; }
 
   .campo { @apply flex flex-col gap-2; }
-  .campo span { @apply font-caps text-[0.82rem] uppercase tracking-[0.2em] text-mute; }
+  .campo span { @apply font-sans text-[0.9rem] font-semibold text-mute; }
   .campo input {
     @apply min-h-[62px] rounded-2xl border border-hair bg-cream/[0.03] px-4 text-[1.15rem] text-cream outline-none transition placeholder:text-mute/50 focus:border-gold-light;
   }
-  .campo input:focus { box-shadow: 0 0 0 4px rgba(227, 181, 124, 0.12); }
+  .campo input:focus { box-shadow: 0 0 0 4px rgba(227, 192, 136, 0.14); }
 }
 
 /* ============ Animações ============ */
