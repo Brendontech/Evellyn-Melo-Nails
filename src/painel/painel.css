@@ -1,0 +1,23 @@
+@import '../styles/index.css';
+
+/* Estilos só do painel */
+@layer components {
+  .p-input {
+    @apply min-h-[50px] w-full rounded-xl border border-cream/15 bg-cream/[0.04] px-4 text-[1.02rem] text-cream outline-none transition-colors placeholder:text-mute/50 focus:border-gold-light;
+  }
+  .p-input option { background: #281e2b; color: #f4f0ec; }
+  .p-cartao { @apply rounded-2xl border border-hair bg-ink-2; }
+  .p-aba {
+    @apply inline-flex min-h-[40px] items-center rounded-full px-4 text-[0.92rem] font-semibold text-mute transition-colors hover:text-cream;
+  }
+  .p-aba[data-ativo='true'] { @apply bg-cream/10 text-cream; }
+}
+
+@keyframes folha-sobe { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes folha-lado { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes some { from { opacity: 0; } to { opacity: 1; } }
+.painel-overlay[data-state='open'] { animation: some 0.2s ease-out; }
+.painel-folha[data-state='open'] { animation: folha-sobe 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (min-width: 768px) {
+  .painel-folha[data-state='open'] { animation-name: folha-lado; }
+}

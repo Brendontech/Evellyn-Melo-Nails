@@ -19,7 +19,7 @@ export function ToastProvider({ children }) {
       {children}
       <div
         role="status"
-        className={`pointer-events-none fixed bottom-24 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-gold-light px-6 py-3 font-semibold text-ink transition-all duration-300 ${
+        className={`pointer-events-none fixed bottom-24 left-1/2 z-[90] -translate-x-1/2 w-max max-w-[calc(100vw-40px)] rounded-2xl bg-gold-light px-6 py-3 text-center font-semibold shadow-lg text-ink transition-all duration-300 ${
           visivel ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
         }`}
       >
