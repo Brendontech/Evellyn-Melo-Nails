@@ -1,33 +1,70 @@
+import Button from '../components/ui/Button'
 import SectionHeading from '../components/ui/SectionHeading'
-import { PROCEDIMENTOS } from '../data/procedimentos'
+import { ADICIONAIS, AVISOS, PROCEDIMENTOS } from '../data/procedimentos'
 import { brl, duracaoTexto } from '../lib/format'
 
-/** "A carta": lista de procedimentos no estilo cardápio de restaurante fino. */
+/** Abre a agenda já com o procedimento escolhido (o componente Agenda escuta este evento). */
+const agendar = (id) => window.dispatchEvent(new CustomEvent('agendar-procedimento', { detail: id }))
+
 export default function Procedimentos() {
   return (
-    <section id="tecnicas" className="relative z-[2] pb-20 lg:pb-36">
+    <section id="procedimentos" className="relative z-[2] py-20 lg:py-32">
       <div className="container-site">
-        <SectionHeading rotulo="Técnicas & valores" titulo="A" destaque="carta" texto="Cada técnica com seu tempo. Na hora de agendar, você escolhe a sua." />
-        <div className="grid gap-x-16 md:grid-cols-2">
-          {PROCEDIMENTOS.map((p) => (
-            <div key={p.id} className="item-carta revelar group relative border-b border-hair py-5 lg:py-6">
-              <div className="flex items-baseline gap-3">
-                <h3 className="m-0 min-w-0 flex-1 font-serif text-[1.25rem] font-normal leading-snug transition-transform duration-500 group-hover:translate-x-2 sm:flex-none sm:text-[1.5rem]">
-                  {p.nome}
-                </h3>
-                <span className="hidden min-w-5 flex-1 -translate-y-1.5 border-b border-dotted border-gold/40 sm:block" />
-                <span className="whitespace-nowrap text-right font-caps text-[1rem] tabular-nums text-gold-pale">
-                  {p.aPartirDe && <small className="block font-sans text-[0.7rem] tracking-wide text-mute sm:mr-1 sm:inline">a partir de</small>}
-                  {brl(p.preco)}
-                </span>
+        <SectionHeading rotulo="Procedimentos e valores" titulo="Escolha o seu" destaque="procedimento" texto="Do maior para o menor valor, com o tempo médio de cada atendimento. Toque em agendar para ir direto ao calendário." />
+
+        <div className="grid gap-4 md:grid-cols-2 lg:gap-5">
+          {PROCEDIMENTOS.map((p, i) => (
+            <article key={p.id} className={`revelar flex flex-col rounded-[18px] border border-hair bg-ink-2 p-5 sm:p-6 ${i === 0 ? 'md:col-span-2 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-x-8' : ''}`}>
+              <div className="min-w-0">
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="m-0 font-serif text-[1.3rem] font-medium leading-snug sm:text-[1.45rem]">{p.nome}</h3>
+                  <span className="foil shrink-0 whitespace-nowrap font-sans text-[1.5rem] font-semibold tabular-nums leading-none sm:text-[1.7rem]">{brl(p.preco)}</span>
+                </div>
+                <p className="m-0 mt-2 text-[1rem] text-mute">{p.descricao}</p>
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.95rem]">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-lavanda/15 px-3 py-1 font-semibold text-nude">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></svg>
+                    {duracaoTexto(p.duracao)}
+                  </span>
+                  {p.inclui.map((item) => (
+                    <span key={item} className="inline-flex items-center gap-1.5 text-mute">
+                      <span className="text-gold-light" aria-hidden="true">✓</span>
+                      {item}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <p className="m-0 mt-1.5 text-[0.98rem] text-mute">
-                {p.descricao} <span className="ml-1 text-nude">· {duracaoTexto(p.duracao)}</span>
-              </p>
-            </div>
+              <Button className="mt-5 w-full md:mt-5 md:w-auto md:min-w-[240px]" onClick={() => agendar(p.id)} aria-label={`Agendar ${p.nome}`}>
+                Agendar
+              </Button>
+            </article>
           ))}
         </div>
-        <p className="mt-6 text-sm italic text-mute">Valores e tempos de exemplo.</p>
+
+        <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[1fr_1fr] lg:gap-10">
+          <div className="revelar rounded-[18px] border border-hair p-5 sm:p-6">
+            <h3 className="m-0 font-serif text-[1.25rem] font-medium">Adicionais</h3>
+            <ul className="m-0 mt-3 list-none p-0">
+              {ADICIONAIS.map((a) => (
+                <li key={a.nome} className="flex items-baseline gap-3 border-b border-hair py-3 last:border-0">
+                  <span className="min-w-0 flex-1">{a.nome}</span>
+                  <span className="whitespace-nowrap font-semibold tabular-nums text-gold-light">+ {brl(a.preco)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="revelar rounded-[18px] border border-gold/30 bg-ink-2 p-5 sm:p-6">
+            <h3 className="m-0 font-serif text-[1.25rem] font-medium">Bom saber</h3>
+            <ul className="m-0 mt-3 flex list-none flex-col gap-3 p-0 text-mute">
+              {AVISOS.map((a) => (
+                <li key={a} className="flex gap-3">
+                  <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-light" aria-hidden="true" />
+                  <span>{a}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   )

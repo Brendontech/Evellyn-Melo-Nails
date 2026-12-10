@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import Logo from '../ui/Logo'
+import { Marca } from '../ui/Logo'
 
 /**
- * Abertura em vidro fosco: o site já aparece desfocado ao fundo e o logo oficial
+ * Abertura em vidro fosco: o site já aparece desfocado ao fundo e o marca Universe Nails
  * surge no centro com um brilho passando. Depois o vidro "desembaça" e revela a página.
  * Toque/clique em qualquer lugar para pular.
  */
@@ -43,7 +43,7 @@ export default function Intro({ onFim }) {
       style={{
         backdropFilter: saindo ? 'blur(0px) saturate(100%)' : 'blur(22px) saturate(140%)',
         WebkitBackdropFilter: saindo ? 'blur(0px) saturate(100%)' : 'blur(22px) saturate(140%)',
-        background: saindo ? 'rgba(7,6,5,0)' : 'rgba(7,6,5,.42)',
+        background: saindo ? 'rgba(33,25,35,0)' : 'rgba(33,25,35,.5)',
         transition: `backdrop-filter ${DURACAO_SAIDA}ms ${ease}, -webkit-backdrop-filter ${DURACAO_SAIDA}ms ${ease}, background ${DURACAO_SAIDA}ms ${ease}`,
       }}
     >
@@ -51,14 +51,14 @@ export default function Intro({ onFim }) {
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 h-[min(90vw,620px)] w-[min(90vw,620px)] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(227,181,124,.22) 0%, rgba(227,181,124,.06) 40%, transparent 68%)',
+          background: 'radial-gradient(circle, rgba(169,154,175,.28) 0%, rgba(201,160,99,.08) 40%, transparent 68%)',
           opacity: saindo ? 0 : 1,
           transition: `opacity ${DURACAO_SAIDA * 0.7}ms ${ease}`,
         }}
       />
 
       <div
-        className="relative w-[min(380px,78vw)]"
+        className="relative flex w-[min(420px,88vw)] flex-col items-center"
         style={{
           opacity: saindo ? 0 : 1,
           transform: saindo ? 'scale(1.06)' : 'none',
@@ -67,7 +67,7 @@ export default function Intro({ onFim }) {
         }}
       >
         <div style={{ animation: 'logo-entrada 1.1s cubic-bezier(.2,.9,.2,1) both' }}>
-          <Logo brilho className="w-full drop-shadow-[0_10px_40px_rgba(0,0,0,.55)]" />
+          <Marca tamanho="lg" brilho className="drop-shadow-[0_10px_40px_rgba(0,0,0,.55)]" />
         </div>
         {/* filete dourado que se abre embaixo do logo */}
         <span

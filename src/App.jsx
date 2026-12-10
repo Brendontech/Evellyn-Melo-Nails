@@ -9,7 +9,8 @@ import { useReveal } from './hooks/useReveal'
 import { ativarLinksSuaves } from './lib/scroll'
 import Agenda from './sections/agenda/Agenda'
 import Hero from './sections/Hero'
-import Marquee from './sections/Marquee'
+import Diferenciais from './sections/Diferenciais'
+import Manual from './sections/Manual'
 import Portfolio from './sections/Portfolio'
 import Procedimentos from './sections/Procedimentos'
 import Sobre from './sections/Sobre'
@@ -27,11 +28,12 @@ export default function App() {
       <Header />
       <main className="relative z-[2] overflow-x-clip">
         <Hero iniciado={iniciado} />
-        <Marquee />
-        <Portfolio />
+        <Diferenciais />
         <Procedimentos />
-        <Sobre />
         <Agenda />
+        <Portfolio />
+        <Sobre />
+        <Manual />
       </main>
       <Footer />
       <MobileDock />

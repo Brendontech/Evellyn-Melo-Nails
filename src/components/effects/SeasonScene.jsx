@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
  * Cena animada do topo do calendário.
  * cena: 'halloween' (lua + morcegos) | 'confete' (confete dourado) | 'natal' (neve + luzinhas)
  */
-export default function SeasonScene({ cena }) {
+export default function SeasonScene({ cena, cores: coresTema }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -31,8 +31,13 @@ export default function SeasonScene({ cena }) {
     } else if (cena === 'natal') {
       for (let i = 0; i < 90; i++) parts.push({ t: 'neve', x: R(0, W), y: R(0, H), r: R(0.8, 2.6), v: R(0.3, 1), ph: R(0, 6) })
       for (let i = 0; i < 14; i++) parts.push({ t: 'luz', i })
+    } else if (cena === 'brilhos') {
+      for (let i = 0; i < 46; i++) parts.push({ t: 'brilho', x: R(0, W), y: R(0, H), r: R(2, 6), ph: R(0, 6), v: R(0.001, 0.003), sobe: R(0.05, 0.25) })
+    } else if (cena === 'coracoes') {
+      const cores = coresTema ?? ['#A99AAF', '#DED4D0', '#e3c088']
+      for (let i = 0; i < 22; i++) parts.push({ t: 'coracao', x: R(0, W), y: R(0, H * 1.4), s: R(5, 11), v: R(0.25, 0.7), ph: R(0, 6), c: cores[i % cores.length], a: R(0.35, 0.85) })
     } else {
-      const cores = ['#fff0d4', '#e3b57c', '#b07a3f', '#f2c46d']
+      const cores = coresTema ?? ['#fff0d4', '#e3b57c', '#b07a3f', '#f2c46d']
       for (let i = 0; i < 70; i++) parts.push({ t: 'confete', x: R(0, W), y: R(-H, H), w: R(3, 8), h: R(6, 14), v: R(0.5, 1.6), rot: R(0, 6), vr: R(-0.08, 0.08), c: cores[i % 4] })
     }
 
@@ -118,6 +123,44 @@ export default function SeasonScene({ cena }) {
             ctx.fill()
           }
         }
+      } else if (cena === 'brilhos') {
+        for (const p of parts) {
+          p.y -= p.sobe
+          if (p.y < -10) { p.y = H + 10; p.x = R(0, W) }
+          const a = 0.25 + 0.75 * Math.abs(Math.sin(t * p.v + p.ph))
+          const r = p.r * (0.6 + 0.4 * a)
+          ctx.save()
+          ctx.translate(p.x, p.y)
+          ctx.globalAlpha = a
+          ctx.fillStyle = '#f6e3b8'
+          ctx.beginPath()
+          ctx.moveTo(0, -r)
+          ctx.quadraticCurveTo(r * 0.15, -r * 0.15, r, 0)
+          ctx.quadraticCurveTo(r * 0.15, r * 0.15, 0, r)
+          ctx.quadraticCurveTo(-r * 0.15, r * 0.15, -r, 0)
+          ctx.quadraticCurveTo(-r * 0.15, -r * 0.15, 0, -r)
+          ctx.fill()
+          ctx.restore()
+        }
+        ctx.globalAlpha = 1
+      } else if (cena === 'coracoes') {
+        for (const p of parts) {
+          p.y -= p.v
+          p.x += Math.sin(t * 0.001 + p.ph) * 0.3
+          if (p.y < -20) { p.y = H + 20; p.x = R(0, W) }
+          const s = p.s
+          ctx.save()
+          ctx.translate(p.x, p.y)
+          ctx.globalAlpha = p.a
+          ctx.fillStyle = p.c
+          ctx.beginPath()
+          ctx.moveTo(0, s * 0.35)
+          ctx.bezierCurveTo(-s, -s * 0.25, -s * 0.45, -s, 0, -s * 0.45)
+          ctx.bezierCurveTo(s * 0.45, -s, s, -s * 0.25, 0, s * 0.35)
+          ctx.fill()
+          ctx.restore()
+        }
+        ctx.globalAlpha = 1
       } else {
         for (const p of parts) {
           p.y += p.v
@@ -147,7 +190,7 @@ export default function SeasonScene({ cena }) {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', tamanho)
     }
-  }, [cena])
+  }, [cena, coresTema])
 
   return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full" />
 }

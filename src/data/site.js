@@ -1,34 +1,48 @@
-// Dados gerais do negócio. Tudo que a cliente pode querer trocar fica aqui.
-// ⚠ Valores marcados com [EXEMPLO] precisam ser confirmados com a Evellyn.
+// Dados gerais do negócio e regras da agenda. Tudo que a cliente pode querer trocar fica aqui.
+// Itens marcados com [CONFIRMAR] ainda precisam ser confirmados com a Evellyn.
 
 export const SITE = {
+  marca: 'Universe Nails',
+  descricao: 'Profissional de unhas em gel',
   nome: 'Evellyn Melo',
-  marca: 'Univers Nails',
-  titulo: 'Especialista em design de unhas',
   cidade: 'Presidente Olegário – MG',
-  whatsapp: '(34) 9 0000-0000', // [EXEMPLO]
-  instagram: '', // ex.: 'https://instagram.com/usuario'
-  chavePix: 'pix@evellynmelo.com.br', // [EXEMPLO]
-  anosProfissao: 5, // [EXEMPLO]
+  endereco: 'Endereço do estúdio', // [CONFIRMAR] aparece no lembrete do WhatsApp e no manual
+  whatsapp: '(34) 9 0000-0000', // [CONFIRMAR]
+  instagram: '', // ex.: 'https://instagram.com/usuario' [CONFIRMAR]
+  chavePix: '', // só é usada se SINAL_PIX tiver algum mês
+  anosProfissao: 5, // [CONFIRMAR]
   totalTecnicas: 6,
-  atendimento: 'Segunda a sábado, com hora marcada',
+  atendimento: 'Segunda a sábado, das 7h às 20h, com hora marcada', // [CONFIRMAR] dias da semana
 }
 
-// Horários que a agenda oferece em cada dia útil. [EXEMPLO]
-export const HORARIOS = ['08:00', '09:30', '11:00', '13:30', '15:00', '16:30', '18:00']
+/*
+ * Regras da agenda.
+ * O sistema monta os horários livres a partir destas regras + compromissos que já estão
+ * no Google Agenda da Evellyn (ver src/services/agendaService.js).
+ */
+export const AGENDA = {
+  abertura: '07:00', // primeiro horário que a cliente pode escolher
+  ultimoInicio: '20:00', // último horário de início (ela atende quem chegar às 20h)
+  passoMinutos: 30, // de quanto em quanto tempo aparecem as opções de horário
+  intervaloEntreAtendimentos: 30, // folga entre um atendimento e o próximo
+  maxAtendimentosPorDia: 5,
+  almoco: { inicio: '12:00', fim: '13:00' }, // [CONFIRMAR] horário de almoço
+  diasFechados: [0], // 0 = domingo [CONFIRMAR]
+  antecedenciaMinutos: 60, // para marcar no próprio dia
+  mesesVisiveis: 3, // mês atual + os próximos
+}
 
-// Antecedência mínima para marcar no próprio dia (minutos). Ex.: às 14h50, com 60, o primeiro horário possível é depois das 15h50.
-export const ANTECEDENCIA_MINUTOS = 60
+// Acréscimo automático para atendimentos que começam a partir de um horário.
+export const ACRESCIMO_NOTURNO = { aPartirDe: '18:00', valor: 10 }
 
-// Dias da semana sem atendimento (0 = domingo).
-export const DIAS_FECHADOS = [0]
+// Sinal via PIX: desligado. Para ligar, coloque os meses (0 a 11), ex.: { meses: [11], porcentagem: 50 }.
+export const SINAL_PIX = { meses: [], porcentagem: 50 }
 
-// Meses liberados na agenda online (mês: 0 a 11).
-export const MESES_AGENDA = [
-  { ano: 2026, mes: 9 },
-  { ano: 2026, mes: 10 },
-  { ano: 2026, mes: 11 },
-]
-
-// Em quais meses o agendamento exige sinal via PIX, e qual a porcentagem.
-export const SINAL_PIX = { meses: [11], porcentagem: 50 }
+// Meses que aparecem no calendário, sempre a partir do mês atual.
+export const MESES_AGENDA = (() => {
+  const d = new Date()
+  return Array.from({ length: AGENDA.mesesVisiveis }, (_, i) => {
+    const m = new Date(d.getFullYear(), d.getMonth() + i, 1)
+    return { ano: m.getFullYear(), mes: m.getMonth() }
+  })
+})()
