@@ -20,8 +20,8 @@ export default function PassoDados({ nomeInicial, telefoneInicial, valor, comSin
 
   return (
     <form onSubmit={enviar} noValidate>
-      <h3 className="mb-5 mt-1 font-serif text-[clamp(1.6rem,3.6vw,2.1rem)] font-medium leading-tight">
-        Quase <i className="text-nude">pronto</i>
+      <h3 className="mb-5 mt-1 font-serif text-[clamp(1.45rem,3vw,1.8rem)] font-medium leading-snug tracking-[0.02em]">
+        Quase <span className="text-gold-light">pronto</span>
       </h3>
       <div className="flex flex-col gap-4">
         <label className="campo" htmlFor="ag-nome">

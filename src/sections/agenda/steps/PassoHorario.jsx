@@ -9,8 +9,8 @@ export default function PassoHorario({ data, procedimento, compromissos, onEscol
 
   return (
     <>
-      <h3 className="mb-1 mt-1 font-serif text-[clamp(1.6rem,3.6vw,2.1rem)] font-medium leading-tight">
-        Que horas, <i className="text-nude">{ehHoje ? 'hoje' : `${data.getDate()} de ${MESES[data.getMonth()]}`}</i>?
+      <h3 className="mb-1 mt-1 font-serif text-[clamp(1.45rem,3vw,1.8rem)] font-medium leading-snug tracking-[0.02em]">
+        Que horas, <span className="text-gold-light">{ehHoje ? 'hoje' : `${data.getDate()} de ${MESES[data.getMonth()]}`}</span>?
       </h3>
       <p className="m-0 mb-5 text-[0.95rem] text-mute">Aparecem só os horários livres para {procedimento.nome.toLowerCase()}.</p>
 

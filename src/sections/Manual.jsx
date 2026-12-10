@@ -1,25 +1,40 @@
+import { Plus } from '@phosphor-icons/react'
+import * as Accordion from '@radix-ui/react-accordion'
 import SectionHeading from '../components/ui/SectionHeading'
 import { MANUAL } from '../data/manual'
 
-/** Manual de atendimento em lista que abre e fecha (funciona sem JavaScript, com <details>). */
+/*
+ * Manual em acordeão (Radix): uma coluna, um item aberto por vez.
+ * Abrir um item não mexe no tamanho dos outros.
+ */
 export default function Manual() {
   const temProvisorio = MANUAL.some((m) => m.provisorio)
   return (
-    <section id="manual" className="relative z-[2] pb-20 lg:pb-32">
+    <section id="manual" className="secao">
       <div className="container-site">
-        <SectionHeading rotulo="Antes do atendimento" titulo="Manual de" destaque="atendimento" texto="Tudo o que você precisa saber para chegar tranquila: local, horários, cancelamentos e garantia." />
-        <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
-          {MANUAL.map((m) => (
-            <details key={m.titulo} className="revelar group rounded-2xl border border-hair bg-ink-2 open:border-gold/40">
-              <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[1.05rem] font-semibold [&::-webkit-details-marker]:hidden">
-                {m.titulo}
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-hair text-gold-light transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
-              </summary>
-              <p className="m-0 px-5 pb-5 text-mute">{m.texto}</p>
-            </details>
-          ))}
+        <div className="grid gap-respiro lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <SectionHeading rotulo="Antes do atendimento" titulo="Manual de atendimento" texto="Local, horários, cancelamentos e garantia." />
+          </div>
+          <div className="lg:col-span-8">
+            <Accordion.Root type="single" collapsible className="border-t border-hair">
+              {MANUAL.map((m) => (
+                <Accordion.Item key={m.titulo} value={m.titulo} className="border-b border-hair">
+                  <Accordion.Header className="m-0">
+                    <Accordion.Trigger className="group flex min-h-[68px] w-full items-center justify-between gap-6 py-4 text-left text-[1.05rem] font-semibold text-cream transition-colors hover:text-gold-pale">
+                      {m.titulo}
+                      <Plus size={20} weight="light" className="shrink-0 text-gold-light transition-transform duration-300 group-data-[state=open]:rotate-45" aria-hidden="true" />
+                    </Accordion.Trigger>
+                  </Accordion.Header>
+                  <Accordion.Content className="overflow-hidden data-[state=closed]:animate-[fechar_.25s_ease] data-[state=open]:animate-[abrir_.3s_ease]">
+                    <p className="m-0 max-w-[62ch] pb-6 text-mute">{m.texto}</p>
+                  </Accordion.Content>
+                </Accordion.Item>
+              ))}
+            </Accordion.Root>
+            {temProvisorio && <p className="m-0 mt-5 text-[0.9rem] text-mute/80">Alguns textos são provisórios e serão trocados pelo manual oficial do estúdio.</p>}
+          </div>
         </div>
-        {temProvisorio && <p className="mt-5 text-[0.9rem] italic text-mute/80">Alguns textos são provisórios e serão trocados pelo manual oficial do estúdio.</p>}
       </div>
     </section>
   )

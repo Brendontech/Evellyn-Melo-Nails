@@ -34,8 +34,8 @@ export default function PassoConfirmado({ data, horario, procedimento, valor, no
           </svg>
         </div>
         <span className="font-sans text-[0.9rem] font-semibold text-gold">Agendamento confirmado</span>
-        <h3 className="mb-2 mt-1 font-serif text-[clamp(1.6rem,3.6vw,2.1rem)] font-medium leading-tight">
-          Te espero, <i className="text-nude">{pn}</i>!
+        <h3 className="mb-2 mt-1 font-serif text-[clamp(1.45rem,3vw,1.8rem)] font-medium leading-snug tracking-[0.02em]">
+          Te espero, <span className="text-gold-light">{pn}</span>!
         </h3>
         <p className="m-0 text-cream first-letter:uppercase">{dataLonga(data)}, às {horario}</p>
         <p className="m-0 text-mute">{procedimento.nome} · {brl(valor)}</p>

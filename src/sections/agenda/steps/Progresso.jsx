@@ -15,7 +15,7 @@ export default function Progresso({ atual, total, nomes }) {
                 </span>
               )}
               <span
-                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border font-caps text-[0.8rem] transition-all duration-500 sm:h-9 sm:w-9 ${
+                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border font-sans text-[0.85rem] font-semibold transition-all duration-500 sm:h-9 sm:w-9 ${
                   feito ? 'border-gold-light bg-gold-light text-ink' : ativo ? 'border-gold-light text-gold-pale' : 'border-hair text-mute'
                 }`}
               >
@@ -25,7 +25,7 @@ export default function Progresso({ atual, total, nomes }) {
           )
         })}
       </div>
-      <span className="font-caps text-[0.82rem] uppercase tracking-[0.14em] text-gold">
+      <span className="rotulo">
         Passo {atual} de {total} · {nomes[atual - 1]}
       </span>
     </div>

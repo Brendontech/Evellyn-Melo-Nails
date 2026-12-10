@@ -1,69 +1,76 @@
+import { Check, Clock } from '@phosphor-icons/react'
 import Button from '../components/ui/Button'
+import Reveal from '../components/ui/Reveal'
 import SectionHeading from '../components/ui/SectionHeading'
 import { ADICIONAIS, AVISOS, PROCEDIMENTOS } from '../data/procedimentos'
 import { brl, duracaoTexto } from '../lib/format'
 
-/** Abre a agenda já com o procedimento escolhido (o componente Agenda escuta este evento). */
+/** Abre a agenda já com o procedimento escolhido (a Agenda escuta este evento). */
 const agendar = (id) => window.dispatchEvent(new CustomEvent('agendar-procedimento', { detail: id }))
 
+/*
+ * Lista em linhas, como um cardápio: nome e detalhes à esquerda, preço e botão à direita.
+ * Todas as linhas usam as mesmas colunas, então preços e botões ficam sempre alinhados.
+ */
 export default function Procedimentos() {
   return (
-    <section id="procedimentos" className="relative z-[2] py-20 lg:py-32">
+    <section id="procedimentos" className="secao">
       <div className="container-site">
-        <SectionHeading rotulo="Procedimentos e valores" titulo="Escolha o seu" destaque="procedimento" texto="Do maior para o menor valor, com o tempo médio de cada atendimento. Toque em agendar para ir direto ao calendário." />
+        <SectionHeading rotulo="Procedimentos e valores" titulo="Procedimentos" texto="Do maior para o menor valor, com o tempo médio de cada atendimento." />
 
-        <div className="grid gap-4 md:grid-cols-2 lg:gap-5">
+        <ul className="m-0 list-none divide-y divide-hair border-y border-hair p-0">
           {PROCEDIMENTOS.map((p, i) => (
-            <article key={p.id} className={`revelar flex flex-col rounded-[18px] border border-hair bg-ink-2 p-5 sm:p-6 ${i === 0 ? 'md:col-span-2 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-x-8' : ''}`}>
+            <Reveal as="li" key={p.id} delay={i * 0.04} className="grid gap-y-5 py-7 lg:grid-cols-[1fr_160px_200px] lg:items-center lg:gap-x-8">
               <div className="min-w-0">
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="m-0 font-serif text-[1.3rem] font-medium leading-snug sm:text-[1.45rem]">{p.nome}</h3>
-                  <span className="foil shrink-0 whitespace-nowrap font-sans text-[1.5rem] font-semibold tabular-nums leading-none sm:text-[1.7rem]">{brl(p.preco)}</span>
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="m-0 font-serif text-[1.2rem] font-medium leading-snug tracking-[0.03em] sm:text-[1.35rem]">{p.nome}</h3>
+                  <span className="whitespace-nowrap text-[1.25rem] font-semibold tabular-nums text-gold-light lg:hidden">{brl(p.preco)}</span>
                 </div>
-                <p className="m-0 mt-2 text-[1rem] text-mute">{p.descricao}</p>
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.95rem]">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-lavanda/15 px-3 py-1 font-semibold text-nude">
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></svg>
+                <p className="m-0 mt-1.5 max-w-[62ch] text-[0.98rem] text-mute">{p.descricao}</p>
+                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[0.92rem] text-mute">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-nude">
+                    <Clock size={16} weight="regular" aria-hidden="true" />
                     {duracaoTexto(p.duracao)}
                   </span>
                   {p.inclui.map((item) => (
-                    <span key={item} className="inline-flex items-center gap-1.5 text-mute">
-                      <span className="text-gold-light" aria-hidden="true">✓</span>
+                    <span key={item} className="inline-flex items-center gap-1.5">
+                      <Check size={14} weight="bold" className="text-gold-light" aria-hidden="true" />
                       {item}
                     </span>
                   ))}
                 </div>
               </div>
-              <Button className="mt-5 w-full md:mt-5 md:w-auto md:min-w-[240px]" onClick={() => agendar(p.id)} aria-label={`Agendar ${p.nome}`}>
+              <span className="hidden whitespace-nowrap text-right text-[1.5rem] font-semibold tabular-nums text-gold-light lg:block">{brl(p.preco)}</span>
+              <Button variante="secundario" seta={false} className="w-full" onClick={() => agendar(p.id)} aria-label={`Agendar ${p.nome}`}>
                 Agendar
               </Button>
-            </article>
+            </Reveal>
           ))}
-        </div>
+        </ul>
 
-        <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[1fr_1fr] lg:gap-10">
-          <div className="revelar rounded-[18px] border border-hair p-5 sm:p-6">
-            <h3 className="m-0 font-serif text-[1.25rem] font-medium">Adicionais</h3>
+        <div className="mt-respiro grid gap-respiro lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <h3 className="m-0 text-[1.05rem] font-semibold">Adicionais</h3>
             <ul className="m-0 mt-3 list-none p-0">
               {ADICIONAIS.map((a) => (
-                <li key={a.nome} className="flex items-baseline gap-3 border-b border-hair py-3 last:border-0">
-                  <span className="min-w-0 flex-1">{a.nome}</span>
-                  <span className="whitespace-nowrap font-semibold tabular-nums text-gold-light">+ {brl(a.preco)}</span>
+                <li key={a.nome} className="flex items-baseline justify-between gap-4 border-b border-hair py-3.5">
+                  <span className="text-mute">{a.nome}</span>
+                  <span className="whitespace-nowrap font-semibold tabular-nums text-cream">+ {brl(a.preco)}</span>
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="revelar rounded-[18px] border border-gold/30 bg-ink-2 p-5 sm:p-6">
-            <h3 className="m-0 font-serif text-[1.25rem] font-medium">Bom saber</h3>
-            <ul className="m-0 mt-3 flex list-none flex-col gap-3 p-0 text-mute">
+          </Reveal>
+          <Reveal delay={0.05}>
+            <h3 className="m-0 text-[1.05rem] font-semibold">Bom saber</h3>
+            <ul className="m-0 mt-3 flex list-none flex-col p-0">
               {AVISOS.map((a) => (
-                <li key={a} className="flex gap-3">
-                  <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-light" aria-hidden="true" />
+                <li key={a} className="flex gap-3 border-b border-hair py-3.5 text-mute">
+                  <Check size={16} weight="bold" className="mt-1 shrink-0 text-gold-light" aria-hidden="true" />
                   <span>{a}</span>
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

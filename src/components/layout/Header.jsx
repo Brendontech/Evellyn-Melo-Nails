@@ -1,9 +1,11 @@
+import { List, X } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import Logo from '../ui/Logo'
 import MobileMenu from './MobileMenu'
 
 export const LINKS = [
   { href: '#procedimentos', label: 'Procedimentos' },
+  { href: '#agenda', label: 'Agenda' },
   { href: '#trabalhos', label: 'Trabalhos' },
   { href: '#sobre', label: 'Sobre' },
   { href: '#manual', label: 'Manual' },
@@ -14,59 +16,59 @@ export default function Header() {
   const [menu, setMenu] = useState(false)
 
   useEffect(() => {
-    const fn = () => setSolido(window.scrollY > 40)
+    const fn = () => setSolido(window.scrollY > 24)
     fn()
     window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
   }, [])
 
   useEffect(() => {
-    if (menu) document.body.classList.add('travado')
+    if (!menu) return
+    document.body.classList.add('travado')
     const esc = (e) => e.key === 'Escape' && setMenu(false)
     window.addEventListener('keydown', esc)
     return () => {
       window.removeEventListener('keydown', esc)
-      if (menu) document.body.classList.remove('travado')
+      document.body.classList.remove('travado')
     }
   }, [menu])
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[75] pt-[env(safe-area-inset-top,0px)] transition-colors duration-500 ${
-          solido || menu ? 'border-b border-hair bg-ink/80 backdrop-blur-xl' : ''
+        className={`fixed inset-x-0 top-0 z-[75] pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color] duration-300 ${
+          solido || menu ? 'border-b border-hair bg-ink/90 backdrop-blur-md' : 'border-b border-transparent'
         }`}
       >
-        <div className="container-site flex h-[68px] items-center justify-between lg:h-[76px]">
-          <a href="#inicio" className="flex items-center gap-3" aria-label="Universe Nails, início">
-            {/* só o monograma: o nome já aparece grande no início da página */}
-            <Logo className="w-9 lg:w-10" alt="" />
+        {/* 3 colunas iguais: logo | menu centralizado | botão */}
+        <div className="container-site grid h-[72px] grid-cols-[1fr_auto_1fr] items-center">
+          <a href="#inicio" className="justify-self-start" aria-label="Universe Nails, início">
+            <Logo className="w-9" alt="" />
           </a>
 
-          <nav aria-label="Seções" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label="Seções" className="hidden items-center gap-9 lg:flex">
             {LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="group relative py-1 font-caps text-[0.84rem] uppercase tracking-[0.14em] text-mute transition-colors hover:text-cream">
+              <a key={l.href} href={l.href} className="text-[0.92rem] font-medium text-mute transition-colors hover:text-cream">
                 {l.label}
-                <span className="absolute inset-x-0 -bottom-0.5 h-px origin-right scale-x-0 bg-gold-light transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
               </a>
             ))}
           </nav>
 
-          <a href="#agenda" className="hidden rounded-full border border-gold px-5 py-3 font-caps text-[0.82rem] tracking-[0.14em] text-gold-pale transition-colors hover:bg-gold-light hover:text-ink lg:inline-block">
-            AGENDAR
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setMenu((m) => !m)}
-            aria-label={menu ? 'Fechar menu' : 'Abrir menu'}
-            aria-expanded={menu}
-            aria-controls="menu-mobile"
-            className="relative h-12 w-12 rounded-full border border-hair bg-ink/40 backdrop-blur lg:hidden"
-          >
-            <i className={`absolute left-3.5 right-3.5 h-px bg-gold-pale transition-all duration-500 ${menu ? 'top-[23px] rotate-45' : 'top-[19px]'}`} />
-            <i className={`absolute left-3.5 right-3.5 h-px bg-gold-pale transition-all duration-500 ${menu ? 'top-[23px] -rotate-45' : 'top-[27px]'}`} />
-          </button>
+          <div className="col-start-3 justify-self-end">
+            <a href="#agenda" className="btn-primario hidden min-h-[44px] px-5 text-[0.88rem] lg:inline-flex">
+              Agendar
+            </a>
+            <button
+              type="button"
+              onClick={() => setMenu((m) => !m)}
+              aria-label={menu ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={menu}
+              aria-controls="menu-mobile"
+              className="btn-circulo lg:hidden"
+            >
+              {menu ? <X size={22} weight="light" /> : <List size={22} weight="light" />}
+            </button>
+          </div>
         </div>
       </header>
       <MobileMenu aberto={menu} fechar={() => setMenu(false)} />

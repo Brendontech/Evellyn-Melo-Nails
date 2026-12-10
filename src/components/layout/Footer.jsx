@@ -1,56 +1,44 @@
+import { InstagramLogo, MapPin, WhatsappLogo, Clock } from '@phosphor-icons/react'
 import { SITE } from '../../data/site'
-import Button from '../ui/Button'
 import { Marca } from '../ui/Logo'
 import { LINKS } from './Header'
 
-/*
- * Ritmo do rodapé: um único espaço (respiro) se repete entre todos os blocos:
- * topo → logo → botão → informações → linha final → fim da página.
- */
 export default function Footer() {
+  const info = [
+    { icone: MapPin, rotulo: 'Onde', texto: SITE.cidade },
+    { icone: WhatsappLogo, rotulo: 'WhatsApp', texto: SITE.whatsapp },
+    { icone: Clock, rotulo: 'Atendimento', texto: SITE.atendimento },
+  ]
   return (
-    <footer id="rodape" className="relative z-[2] overflow-hidden border-t border-hair bg-ink-2 py-respiro lg:py-respiro-lg">
-      <div className="container-site relative flex flex-col gap-respiro lg:grid lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-respiro-lg">
-        {/* Logo oficial + botão: mesma largura de coluna e logo centralizado sobre o botão */}
-        <div className="relative mx-auto flex w-full max-w-[320px] flex-col items-center gap-respiro lg:mx-0 lg:gap-respiro-lg">
-          {/* luz dourada suave, centrada no logo */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-48 left-1/2 h-[480px] w-[480px] -translate-x-1/2 rounded-full"
-            style={{ background: 'radial-gradient(circle, rgba(169,154,175,.16), transparent 65%)' }}
-          />
-          <Marca tamanho="md" className="relative" />
-          <Button href="#agenda" className="w-full max-w-[320px]">Agendar horário</Button>
+    <footer id="rodape" className="border-t border-hair bg-ink-2">
+      <div className="container-site grid gap-respiro py-respiro lg:grid-cols-12 lg:gap-8 lg:py-respiro-lg">
+        <div className="flex justify-center lg:col-span-4 lg:justify-start">
+          <Marca />
         </div>
-
-        {/* Informações */}
-        <div className="grid gap-respiro-sm text-center sm:grid-cols-3 sm:text-left lg:content-start">
-          <div>
-            <span className="rotulo block leading-none">Onde</span>
-            <p className="m-0 mt-3 text-cream">{SITE.cidade}</p>
-          </div>
-          <div>
-            <span className="rotulo block leading-none">WhatsApp</span>
-            <p className="m-0 mt-3 select-all text-[1.15rem] font-semibold text-cream">{SITE.whatsapp}</p>
-          </div>
-          <div>
-            <span className="rotulo block leading-none">Atendimento</span>
-            <p className="m-0 mt-3 text-cream">{SITE.atendimento}</p>
-          </div>
-          <nav aria-label="Rodapé" className="flex flex-wrap justify-center gap-x-7 gap-y-2 border-t border-hair pt-respiro-sm sm:col-span-3 sm:justify-start">
-            {[...LINKS, { href: '#agenda', label: 'Agenda' }].map((l) => (
-              <a key={l.href} href={l.href} className="py-1 text-mute underline-offset-4 hover:text-gold-pale hover:underline">
-                {l.label}
-              </a>
+        <ul className="m-0 grid list-none gap-respiro-sm p-0 sm:grid-cols-3 lg:col-span-8">
+          {info.map(({ icone: Icone, rotulo, texto }) => (
+            <li key={rotulo} className="flex flex-col items-center gap-2 text-center sm:items-start sm:text-left">
+              <Icone size={22} weight="light" className="text-gold-light" aria-hidden="true" />
+              <span className="text-[0.85rem] font-semibold text-mute">{rotulo}</span>
+              <span className="select-all text-cream">{texto}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="container-site">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-hair py-6 text-[0.9rem] text-mute sm:flex-row">
+          <nav aria-label="Rodapé" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            {LINKS.map((l) => (
+              <a key={l.href} href={l.href} className="hover:text-cream">{l.label}</a>
             ))}
           </nav>
+          <div className="flex items-center gap-4">
+            {SITE.instagram && (
+              <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-cream"><InstagramLogo size={20} /></a>
+            )}
+            <span>© {new Date().getFullYear()} {SITE.marca}</span>
+          </div>
         </div>
-      </div>
-
-      <div className="container-site relative">
-        <p className="m-0 mt-respiro border-t border-hair pt-respiro-sm text-center text-[0.9rem] text-mute/80 lg:mt-respiro-lg lg:text-left">
-          © {new Date().getFullYear()} {SITE.marca} · {SITE.nome}
-        </p>
       </div>
     </footer>
   )
