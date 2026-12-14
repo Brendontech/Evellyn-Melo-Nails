@@ -31,7 +31,7 @@ export default function PassoPix({ procedimento, enviando, onPago, onVoltar }) {
 
   return (
     <>
-      <h3 className="mb-5 mt-1 font-serif text-[clamp(1.9rem,4vw,2.4rem)] font-normal leading-tight">
+      <h3 className="mb-5 mt-1 titulo text-[clamp(1.9rem,4vw,2.4rem)] leading-tight">
         Garanta seu <span className="text-gold-light">horário</span>
       </h3>
       <div className="rounded-2xl border p-5" style={{ borderColor: 'color-mix(in srgb, var(--season) 50%, transparent)', background: 'radial-gradient(circle at 100% 0, color-mix(in srgb, var(--season) 22%, transparent), transparent 60%), rgba(255,240,212,.03)' }}>

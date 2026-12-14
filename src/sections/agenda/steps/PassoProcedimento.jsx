@@ -6,7 +6,7 @@ import { brl, duracaoTexto } from '../../../lib/format'
 export default function PassoProcedimento({ selecionado, onSelecionar, onContinuar }) {
   return (
     <>
-      <h3 className="mb-5 mt-1 font-serif text-[clamp(1.45rem,3vw,1.8rem)] font-medium leading-snug tracking-[0.02em]">
+      <h3 className="mb-5 mt-1 titulo text-[clamp(1.45rem,3vw,1.8rem)] leading-snug">
         Qual <span className="text-gold-light">procedimento</span>?
       </h3>
       <div className="flex flex-col gap-2.5" role="radiogroup" aria-label="Procedimentos">
@@ -19,7 +19,7 @@ export default function PassoProcedimento({ selecionado, onSelecionar, onContinu
               role="radio"
               aria-checked={sel}
               onClick={() => onSelecionar(p.id)}
-              className={`grid min-h-[68px] grid-cols-[auto_1fr_auto] items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all sm:px-5 ${
+              className={`grid min-h-[68px] grid-cols-[auto_1fr_auto] items-center gap-3.5 raio-cartao border px-4 py-3.5 text-left transition-all sm:px-5 ${
                 sel ? 'border-gold-light bg-gold-light/10' : 'border-hair bg-cream/[0.03] hover:border-gold'
               }`}
             >

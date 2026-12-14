@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './temas.css';
 
 /*
  * Universe Nails · layout minimalista
@@ -6,20 +7,21 @@
  * Tudo usa o mesmo contêiner (.container-site) e a mesma escala de espaço (--spacing-*).
  */
 @theme {
-  --color-ink: #211923;      /* ameixa profunda: fundo */
-  --color-ink-2: #281e2b;    /* faixas */
-  --color-ink-3: #31263a;    /* cartões */
-  --color-cream: #F4F0EC;    /* marfim: texto */
-  --color-mute: #c9bdc6;     /* texto de apoio */
+  /* Valores do tema "Ameixa" (padrão). Os outros temas trocam estas variáveis em temas.css */
+  --color-ink: #211923;      /* fundo */
+  --color-ink-2: #2a1f2e;    /* faixas */
+  --color-ink-3: #34283a;    /* cartões */
+  --color-cream: #F4F0EC;    /* texto */
+  --color-mute: #c8bcc8;     /* texto de apoio */
   --color-lavanda: #A99AAF;
-  --color-nude: #d3c4d8;
+  --color-nude: #DED4D0;
   --color-nude-frio: #DED4D0;
   --color-champagne: #A99B89;
-  --color-gold: #c9a063;
-  --color-gold-light: #dcbc84;
-  --color-gold-pale: #f2dfb6;
-  --color-gold-deep: #8a6128;
-  --color-gold-btn: #dcbc84;
+  --color-gold: #c7956a;     /* rótulos e detalhes */
+  --color-gold-light: #e0b48c; /* destaque principal (botão, títulos) */
+  --color-gold-pale: #f5dcc2;
+  --color-gold-deep: #8a5a36;
+  --color-gold-btn: #e0b48c;
   --color-hair: rgba(222, 212, 208, 0.12);
   --color-season: var(--season);
 
@@ -39,17 +41,18 @@
 }
 
 @layer base {
-  :root { --season: #c9a063; color-scheme: dark; }
+  :root { --season: #c9a063; }
   html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
   body {
     @apply bg-ink text-cream font-sans antialiased;
     font-size: 17px;
     line-height: 1.7;
     overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
   }
   body.travado { overflow: hidden; }
-  ::selection { background: #c9a063; color: #211923; }
-  :focus-visible { outline: 2px solid #f2dfb6; outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--color-gold-light); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 3px; border-radius: 6px; }
   img { max-width: 100%; }
   button:not(:disabled), [role='button'] { cursor: pointer; }
 }
@@ -64,10 +67,40 @@
 
   .rotulo { @apply font-sans text-[0.78rem] font-semibold uppercase tracking-label text-gold; }
 
+  /* Títulos: fonte, peso, caixa e espaçamento entre letras vêm do tema */
+  .titulo {
+    font-family: var(--font-serif);
+    font-weight: var(--peso-titulo);
+    letter-spacing: var(--tracking-titulo);
+    text-transform: var(--caixa-titulo);
+  }
+  .titulo-marca {
+    font-family: var(--font-serif);
+    font-weight: var(--peso-titulo);
+    letter-spacing: var(--tracking-marca);
+    text-transform: var(--caixa-marca);
+  }
+  /* Texto metálico com um brilho que passa uma vez ao carregar */
+  .texto-metal {
+    background: var(--metal);
+    background-size: 240% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: reflexo 2.6s 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .linha-metal { background: var(--metal); background-size: 240% 100%; }
+  .raio-cartao { border-radius: var(--raio-cartao); }
+  .raio-foto { border-radius: var(--raio-foto); }
+
   /* Botões */
   .btn-primario,
   .btn-secundario {
-    @apply inline-flex min-h-[56px] items-center justify-center gap-3 rounded-full px-7 font-sans text-[0.95rem] font-semibold tracking-[0.04em] no-underline transition-[background-color,border-color,color,transform] duration-300;
+    border-radius: var(--raio-btn);
+    letter-spacing: var(--tracking-btn);
+    text-transform: var(--caixa-btn);
+    @apply inline-flex min-h-[56px] items-center justify-center gap-3 whitespace-nowrap px-7 font-sans text-[0.95rem] font-semibold no-underline transition-[background-color,border-color,color,transform] duration-300;
   }
   .btn-primario { @apply bg-gold-light text-ink; }
   .btn-primario:hover:not(:disabled) { @apply bg-gold-pale; }
@@ -100,6 +133,7 @@
 @keyframes fechar { from { height: var(--radix-accordion-content-height); opacity: 1; } to { height: 0; opacity: 0; } }
 
 /* Usadas pela agenda */
+@keyframes reflexo { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 @keyframes tracar { to { stroke-dashoffset: 0; } }
 @keyframes deslizar { from { transform: translateY(8px); opacity: 0.01; } to { transform: none; opacity: 1; } }
 @keyframes surgir { from { transform: translateY(6px); opacity: 0.01; } to { transform: none; opacity: 1; } }

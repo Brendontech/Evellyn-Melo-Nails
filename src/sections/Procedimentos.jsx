@@ -23,13 +23,13 @@ export default function Procedimentos() {
             <Reveal as="li" key={p.id} delay={i * 0.04} className="grid gap-y-5 py-7 lg:grid-cols-[1fr_160px_200px] lg:items-center lg:gap-x-8">
               <div className="min-w-0">
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="m-0 font-serif text-[1.2rem] font-medium leading-snug tracking-[0.03em] sm:text-[1.35rem]">{p.nome}</h3>
+                  <h3 className="m-0 titulo text-[1.2rem] leading-snug sm:text-[1.35rem]">{p.nome}</h3>
                   <span className="whitespace-nowrap text-[1.25rem] font-semibold tabular-nums text-gold-light lg:hidden">{brl(p.preco)}</span>
                 </div>
                 <p className="m-0 mt-1.5 max-w-[62ch] text-[0.98rem] text-mute">{p.descricao}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[0.92rem] text-mute">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-nude">
-                    <Clock size={16} weight="regular" aria-hidden="true" />
+                    <Clock size={16} aria-hidden="true" />
                     {duracaoTexto(p.duracao)}
                   </span>
                   {p.inclui.map((item) => (

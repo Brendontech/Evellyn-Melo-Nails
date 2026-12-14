@@ -50,7 +50,7 @@ export default function Portfolio() {
             {PORTFOLIO.map((item) => (
               <div key={item.id} className="min-w-0 shrink-0 grow-0 basis-[82%] pl-5 sm:basis-1/2 lg:basis-1/4">
                 <button type="button" onClick={() => setAberto(item)} aria-label={`Ampliar: ${item.titulo}`} className="group block w-full text-left">
-                  <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-ink-3">
+                  <div className="aspect-[4/5] overflow-hidden raio-cartao bg-ink-3">
                     <img src={item.foto} alt={item.titulo} loading="lazy" draggable="false" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
                   </div>
                   <h3 className="m-0 mt-4 text-[1.02rem] font-semibold">{item.titulo}</h3>
@@ -77,7 +77,7 @@ export default function Portfolio() {
             <motion.img
               src={aberto.foto}
               alt={aberto.titulo}
-              className="max-h-[76svh] w-auto max-w-full rounded-2xl object-contain"
+              className="max-h-[76svh] w-auto max-w-full raio-cartao object-contain"
               initial={{ scale: 0.96 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.96 }}

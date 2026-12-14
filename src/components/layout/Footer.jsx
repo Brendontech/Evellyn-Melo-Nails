@@ -18,7 +18,7 @@ export default function Footer() {
         <ul className="m-0 grid list-none gap-respiro-sm p-0 sm:grid-cols-3 lg:col-span-8">
           {info.map(({ icone: Icone, rotulo, texto }) => (
             <li key={rotulo} className="flex flex-col items-center gap-2 text-center sm:items-start sm:text-left">
-              <Icone size={22} weight="light" className="text-gold-light" aria-hidden="true" />
+              <Icone size={22} className="text-gold-light" aria-hidden="true" />
               <span className="text-[0.85rem] font-semibold text-mute">{rotulo}</span>
               <span className="select-all text-cream">{texto}</span>
             </li>

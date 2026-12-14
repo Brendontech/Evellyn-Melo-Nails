@@ -20,7 +20,7 @@ export default function MobileMenu({ aberto, fechar }) {
           <ul className="m-0 flex list-none flex-col p-0">
             {LINKS.map((l, i) => (
               <motion.li key={l.href} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.04 }}>
-                <a href={l.href} onClick={fechar} className="flex min-h-[64px] items-center border-b border-hair font-serif text-[1.6rem] tracking-[0.04em]">
+                <a href={l.href} onClick={fechar} className="flex min-h-[64px] items-center border-b border-hair titulo text-[1.6rem]">
                   {l.label}
                 </a>
               </motion.li>

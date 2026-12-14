@@ -35,7 +35,7 @@ function Mes({ ano, mes, compromissos, duracao, selecionado, onEscolher }) {
                 sel
                   ? 'border-transparent bg-gold-light font-semibold text-ink'
                   : livre
-                    ? 'border-lavanda/30 bg-cream/[0.06] text-cream hover:scale-[1.08] hover:border-gold-light hover:shadow-[0_0_22px_-6px_#e3c088]'
+                    ? 'border-lavanda/30 bg-cream/[0.06] text-cream hover:scale-[1.08] hover:border-gold-light hover:shadow-[0_0_22px_-6px_var(--color-gold-light)]'
                     : 'cursor-not-allowed border-transparent text-mute/30',
                 ehHoje && !sel ? 'text-gold-light! ring-1 ring-gold-light/70' : '',
               ].join(' ')}
@@ -60,12 +60,12 @@ export default function Calendario({ indice, setIndice, compromissos, duracao, s
   const faltam = tema.destaque ? diasAte(new Date(atual.ano, atual.mes, tema.destaque.dia)) : null
 
   return (
-    <div className="relative h-full min-w-0 overflow-hidden rounded-2xl border border-hair bg-ink-2">
+    <div className="relative h-full min-w-0 overflow-hidden raio-cartao border border-hair bg-ink-2">
       {/* Cena do mês */}
       <div className="relative h-[140px] overflow-hidden transition-[background] duration-700 sm:h-[170px]" style={{ background: tema.ceu }}>
         <SeasonScene key={`${atual.mes}-${tema.cena}`} cena={tema.cena} cores={tema.cores} />
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-b from-transparent to-ink/80 p-4 sm:px-6 sm:py-5">
-          <h3 className="m-0 font-serif text-[clamp(1.6rem,4vw,2.2rem)] font-medium capitalize leading-none tracking-[0.04em] text-cream">{MESES[atual.mes]}</h3>
+          <h3 className="m-0 titulo text-[clamp(1.6rem,4vw,2.2rem)] capitalize leading-none text-cream">{MESES[atual.mes]}</h3>
           {tema.destaque && (
             <div className="text-right text-[0.82rem] leading-snug text-cream drop-shadow-[0_2px_10px_rgba(0,0,0,.6)] sm:text-[0.92rem]">
               <b className="block text-[0.82rem] font-semibold" style={{ color: tema.cor }}>

@@ -15,12 +15,12 @@ export default function PassoDia({ procedimento, compromissos, onEscolher, onVol
 
   return (
     <div className="flex flex-col items-center gap-4 text-center">
-      <div className="flex flex-col items-center rounded-2xl border border-hair px-6 py-4">
+      <div className="flex flex-col items-center raio-cartao border border-hair px-6 py-4">
         <span className="text-[0.85rem] font-semibold text-mute">Hoje</span>
         <b className="text-[2.2rem] font-semibold leading-tight text-gold-light">{h.getDate()}</b>
         <span className="text-[0.9rem] capitalize text-mute">{DIAS_SEMANA[h.getDay()]}, {MESES[h.getMonth()]}</span>
       </div>
-      <h3 className="m-0 font-serif text-[clamp(1.45rem,3vw,1.8rem)] font-medium tracking-[0.02em]">
+      <h3 className="m-0 titulo text-[clamp(1.45rem,3vw,1.8rem)]">
         Escolha o <span className="text-gold-light">dia</span>
       </h3>
       <p className="m-0 max-w-[34ch] text-mute">

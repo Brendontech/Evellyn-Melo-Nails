@@ -1,0 +1,137 @@
+/*
+ * Temas da prévia. Cada tema troca só variáveis: cores, fontes, peso e caixa dos títulos,
+ * espaçamento entre letras e arredondamento. O layout é o mesmo nos quatro.
+ *
+ * Papéis das cores (valem para tema claro e escuro):
+ *   ink / ink-2 / ink-3  fundo, faixas, cartões
+ *   cream                texto principal
+ *   mute                 texto de apoio
+ *   gold-light           destaque (botão, títulos, ícones)    gold: rótulos    gold-pale: hover
+ *   nude / nude-frio     texto de ênfase suave
+ */
+
+/* ---------- 1. Ameixa (quadro da cliente) ---------- */
+:root {
+  color-scheme: dark;
+  --metal: linear-gradient(100deg, #9c6640 0%, #e9c29c 20%, #fde9d3 32%, #c68c5f 50%, #f0cfac 68%, #fbe3c8 80%, #a9714a 100%);
+  --peso-titulo: 500;
+  --caixa-titulo: none;
+  --tracking-titulo: 0.04em;
+  --tracking-marca: 0.16em;
+  --caixa-marca: uppercase;
+  --tracking-label: 0.2em;
+  --tracking-btn: 0.06em;
+  --caixa-btn: none;
+  --raio-cartao: 20px;
+  --raio-foto: 28px;
+  --raio-btn: 999px;
+  --sombra-foto: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
+  --erro: #ffb3a7;
+}
+
+/* ---------- 2. Marfim (claro, editorial) ---------- */
+:root[data-tema='marfim'] {
+  color-scheme: light;
+  --color-ink: #F4F0EC;
+  --color-ink-2: #EDE6E0;
+  --color-ink-3: #E5DCD5;
+  --color-cream: #211923;
+  --color-mute: #5d4f5e;
+  --color-lavanda: #8d7d93;
+  --color-nude: #4a3b4e;
+  --color-nude-frio: #5d4f5e;
+  --color-champagne: #8a7a66;
+  --color-gold: #7a6048;
+  --color-gold-light: #4d2f55;
+  --color-gold-pale: #6a4673;
+  --color-gold-deep: #3a2240;
+  --color-gold-btn: #4d2f55;
+  --color-hair: rgba(33, 25, 35, 0.13);
+  --metal: linear-gradient(100deg, #3c2443 0%, #4d2f55 30%, #8a6a92 45%, #4d2f55 60%, #3c2443 100%);
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-caps: 'Cormorant Garamond', Georgia, serif;
+  --font-accent: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: Jost, 'Segoe UI', system-ui, sans-serif;
+  --peso-titulo: 500;
+  --tracking-titulo: 0.005em;
+  --tracking-marca: 0.3em;
+  --tracking-label: 0.24em;
+  --tracking-btn: 0.12em;
+  --caixa-btn: uppercase;
+  --raio-cartao: 4px;
+  --raio-foto: 2px;
+  --raio-btn: 2px;
+  --sombra-foto: 0 30px 60px -36px rgba(33, 25, 35, 0.45);
+  --erro: #a3302a;
+}
+
+/* ---------- 3. Lavanda (claro, suave) ---------- */
+:root[data-tema='lavanda'] {
+  color-scheme: light;
+  --color-ink: #ECE6EE;
+  --color-ink-2: #E4DCE7;
+  --color-ink-3: #DAD0DE;
+  --color-cream: #2a1f2f;
+  --color-mute: #5c4f62;
+  --color-lavanda: #9b8aa3;
+  --color-nude: #4b3c52;
+  --color-nude-frio: #5c4f62;
+  --color-champagne: #8c7b6a;
+  --color-gold: #6e5579;
+  --color-gold-light: #5c4468;
+  --color-gold-pale: #765c83;
+  --color-gold-deep: #3f2c49;
+  --color-gold-btn: #5c4468;
+  --color-hair: rgba(42, 31, 47, 0.13);
+  --metal: linear-gradient(100deg, #5c4468 0%, #8f7799 35%, #b9a6c0 48%, #8f7799 60%, #5c4468 100%);
+  --font-serif: Marcellus, Georgia, serif;
+  --font-caps: Marcellus, Georgia, serif;
+  --font-accent: Marcellus, Georgia, serif;
+  --font-sans: Manrope, 'Segoe UI', system-ui, sans-serif;
+  --peso-titulo: 400;
+  --caixa-titulo: uppercase;
+  --tracking-titulo: 0.1em;
+  --tracking-marca: 0.22em;
+  --tracking-label: 0.28em;
+  --tracking-btn: 0.04em;
+  --raio-cartao: 28px;
+  --raio-foto: 999px 999px 32px 32px; /* foto em arco */
+  --raio-btn: 999px;
+  --sombra-foto: 0 30px 60px -36px rgba(62, 40, 74, 0.45);
+  --erro: #a3302a;
+}
+
+/* ---------- 4. Noite (escuro, champanhe fosco) ---------- */
+:root[data-tema='noite'] {
+  color-scheme: dark;
+  --color-ink: #121012;
+  --color-ink-2: #19161a;
+  --color-ink-3: #232024;
+  --color-cream: #EEE9E3;
+  --color-mute: #aca39d;
+  --color-lavanda: #8f8494;
+  --color-nude: #d8ccbd;
+  --color-nude-frio: #cfc6bc;
+  --color-champagne: #A99B89;
+  --color-gold: #b8a68c;
+  --color-gold-light: #dac9af;
+  --color-gold-pale: #f0e5d4;
+  --color-gold-deep: #7d6c55;
+  --color-gold-btn: #dac9af;
+  --color-hair: rgba(238, 233, 227, 0.1);
+  --metal: linear-gradient(100deg, #a99b89 0%, #dac9af 30%, #f6eee2 45%, #c3b29a 60%, #a99b89 100%);
+  --font-serif: 'Bodoni Moda', Didot, Georgia, serif;
+  --font-caps: 'Bodoni Moda', Didot, Georgia, serif;
+  --font-accent: 'Bodoni Moda', Didot, Georgia, serif;
+  --font-sans: Manrope, 'Segoe UI', system-ui, sans-serif;
+  --peso-titulo: 500;
+  --tracking-titulo: -0.01em;
+  --tracking-marca: 0.34em;
+  --tracking-label: 0.32em;
+  --tracking-btn: 0.14em;
+  --caixa-btn: uppercase;
+  --raio-cartao: 0px;
+  --raio-foto: 0px;
+  --raio-btn: 0px;
+  --sombra-foto: none;
+}

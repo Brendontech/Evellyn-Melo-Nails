@@ -20,7 +20,7 @@ export default function PassoDados({ nomeInicial, telefoneInicial, valor, comSin
 
   return (
     <form onSubmit={enviar} noValidate>
-      <h3 className="mb-5 mt-1 font-serif text-[clamp(1.45rem,3vw,1.8rem)] font-medium leading-snug tracking-[0.02em]">
+      <h3 className="mb-5 mt-1 titulo text-[clamp(1.45rem,3vw,1.8rem)] leading-snug">
         Quase <span className="text-gold-light">pronto</span>
       </h3>
       <div className="flex flex-col gap-4">
@@ -32,12 +32,12 @@ export default function PassoDados({ nomeInicial, telefoneInicial, valor, comSin
           <span>Seu WhatsApp com DDD</span>
           <input id="ag-telefone" inputMode="tel" autoComplete="tel" placeholder="(34) 9 0000-0000" value={telefone} onChange={(e) => setTelefone(mascaraTelefone(e.target.value))} />
         </label>
-        <label htmlFor="ag-aceite" className="flex cursor-pointer items-start gap-3 rounded-2xl border border-hair p-4 text-[0.95rem] text-mute">
-          <input id="ag-aceite" type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} className="mt-0.5 h-6 w-6 shrink-0 accent-[#c9a063]" />
+        <label htmlFor="ag-aceite" className="flex cursor-pointer items-start gap-3 raio-cartao border border-hair p-4 text-[0.95rem] text-mute">
+          <input id="ag-aceite" type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} className="mt-0.5 h-6 w-6 shrink-0 accent-gold-light" />
           <span>Autorizo o uso do meu nome e WhatsApp para confirmar e lembrar meu atendimento. Meus dados não são compartilhados.</span>
         </label>
       </div>
-      <p className="mb-0 mt-3 min-h-[1.4em] text-[0.95rem] text-[#ffb3a7]" role="alert">{erro}</p>
+      <p className="mb-0 mt-3 min-h-[1.4em] text-[0.95rem] text-[color:var(--erro)]" role="alert">{erro}</p>
       <div className="flex items-baseline justify-between gap-4 border-t border-hair pt-4">
         <span className="text-mute">Valor do atendimento</span>
         <span className="text-[1.3rem] font-semibold tabular-nums text-gold-pale">{brl(valor)}</span>

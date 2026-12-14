@@ -146,7 +146,7 @@ export default function Agenda() {
 
         <div className="grid gap-5 lg:grid-cols-2 lg:items-stretch lg:gap-8">
           {/* No celular o painel vem primeiro (começa pelo procedimento); no computador fica à direita */}
-          <div ref={painel} aria-live="polite" className="order-first min-w-0 scroll-mt-24 rounded-2xl border border-hair bg-ink-2 px-5 py-7 sm:px-8 sm:py-8 lg:order-none lg:col-start-2 lg:row-start-1">
+          <div ref={painel} aria-live="polite" className="order-first min-w-0 scroll-mt-24 raio-cartao border border-hair bg-ink-2 px-5 py-7 sm:px-8 sm:py-8 lg:order-none lg:col-start-2 lg:row-start-1">
             <div key={estado.passo} className="animate-deslizar">
               {indicePasso >= 0 && <Progresso atual={indicePasso + 1} total={passos.length} nomes={passos.map((p) => NOMES[p])} />}
               {indicePasso >= 1 && <Resumo procedimento={procedimento} data={estado.data} horario={estado.horario} valor={valor} />}

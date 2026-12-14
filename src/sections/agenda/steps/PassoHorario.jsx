@@ -9,7 +9,7 @@ export default function PassoHorario({ data, procedimento, compromissos, onEscol
 
   return (
     <>
-      <h3 className="mb-1 mt-1 font-serif text-[clamp(1.45rem,3vw,1.8rem)] font-medium leading-snug tracking-[0.02em]">
+      <h3 className="mb-1 mt-1 titulo text-[clamp(1.45rem,3vw,1.8rem)] leading-snug">
         Que horas, <span className="text-gold-light">{ehHoje ? 'hoje' : `${data.getDate()} de ${MESES[data.getMonth()]}`}</span>?
       </h3>
       <p className="m-0 mb-5 text-[0.95rem] text-mute">Aparecem só os horários livres para {procedimento.nome.toLowerCase()}.</p>
@@ -30,7 +30,7 @@ export default function PassoHorario({ data, procedimento, compromissos, onEscol
                   type="button"
                   onClick={() => onEscolher(s.horario)}
                   aria-label={`${s.horario}${s.noturno ? `, com acréscimo de ${brl(ACRESCIMO_NOTURNO.valor)}` : ''}`}
-                  className="min-h-[56px] rounded-2xl border border-hair bg-cream/[0.04] text-[1.15rem] font-semibold tabular-nums text-cream transition-all hover:border-gold-light hover:bg-gold-light/10"
+                  className="min-h-[56px] raio-cartao border border-hair bg-cream/[0.04] text-[1.15rem] font-semibold tabular-nums text-cream transition-all hover:border-gold-light hover:bg-gold-light/10"
                 >
                   {s.horario}
                 </button>
