@@ -1,0 +1,3 @@
+{
+  "redirects": [{ "source": "/painel", "destination": "/painel/", "permanent": true }]
+}
