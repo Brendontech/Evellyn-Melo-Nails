@@ -34,9 +34,22 @@ export const linkWhatsApp = (telefone, texto = '') =>
   `https://wa.me/55${telefone.replace(/\D/g, '')}${texto ? `?text=${encodeURIComponent(texto)}` : ''}`
 
 export const STATUS = {
-  confirmado: { nome: 'Confirmado', bloco: 'border-gold-light bg-gold-light/[0.13]', selo: 'bg-gold-light/15 text-gold-light' },
-  concluido: { nome: 'Concluído', bloco: 'border-lavanda bg-lavanda/[0.16]', selo: 'bg-lavanda/20 text-nude' },
-  cancelado: { nome: 'Cancelado', bloco: 'border-mute/40 bg-cream/[0.03] opacity-60', selo: 'bg-cream/10 text-mute' },
+  confirmado: { nome: 'Confirmado', barra: 'bg-gold-light', selo: 'bg-[#efe7f1] text-gold-light', bloco: 'border-gold-light bg-[#f3ecf5]' },
+  concluido: { nome: 'Concluído', barra: 'bg-[#6f9a80]', selo: 'bg-[#e7f1eb] text-[#3e6a51]', bloco: 'border-[#6f9a80] bg-[#edf5f0]' },
+  cancelado: { nome: 'Cancelado', barra: 'bg-[#c9c0c4]', selo: 'bg-ink-3 text-mute', bloco: 'border-[#c9c0c4] bg-ink-3 opacity-70' },
 }
 
 export const inicial = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t)
+
+export const saudacao = () => {
+  const h = new Date().getHours()
+  return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'
+}
+
+export const iniciais = (nome = '') =>
+  nome
+    .trim()
+    .split(/\s+/)
+    .filter((_, i, l) => i === 0 || i === l.length - 1)
+    .map((p) => p[0]?.toUpperCase())
+    .join('')

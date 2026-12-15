@@ -32,12 +32,12 @@ export default function HorariosView() {
   return (
     <>
       <div>
-        <p className="rotulo m-0">Horários</p>
-        <h1 className="m-0 mt-2 font-serif text-[clamp(1.6rem,3vw,2.1rem)] font-medium tracking-[0.02em]">Como sua agenda funciona</h1>
-        <p className="m-0 mt-2 max-w-[60ch] text-mute">O site só mostra para as clientes os horários que cabem nestas regras e que estão livres no seu Google Agenda.</p>
+        <p className="m-0 text-[0.92rem] text-mute">Regras da sua agenda</p>
+          <h1 className="p-titulo mt-1">Horários</h1>
+        <p className="m-0 mt-3 max-w-[60ch] text-[0.92rem] text-mute">O site só mostra para as clientes os horários que cabem nestas regras e que estão livres no seu Google Agenda.</p>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid gap-5 lg:grid-cols-2">
         <section className="p-cartao px-5 py-6 sm:px-6">
           <h2 className="m-0 text-[1.05rem] font-semibold">Horário de atendimento</h2>
           <div className="mt-5 grid grid-cols-2 gap-4">
@@ -86,7 +86,7 @@ export default function HorariosView() {
                   aria-pressed={aberto}
                   onClick={() => set('diasFechados')(aberto ? [...c.diasFechados, d] : c.diasFechados.filter((x) => x !== d))}
                   className={`flex min-h-[56px] flex-col items-center justify-center rounded-xl border text-[0.9rem] font-semibold capitalize transition-colors ${
-                    aberto ? 'border-gold-light bg-gold-light/[0.12] text-cream' : 'border-hair text-mute'
+                    aberto ? 'border-gold-light bg-gold-light text-white' : 'border-[#e3dad5] bg-white text-mute'
                   }`}
                 >
                   {DIAS_SEMANA[d].slice(0, 3)}
@@ -117,12 +117,12 @@ export default function HorariosView() {
       </div>
 
       {erro ? (
-        <p role="alert" className="m-0 mt-5 font-semibold text-[#f0a8a8]">
+        <p role="alert" className="m-0 mt-5 font-semibold text-[color:var(--erro)]">
           {erro}
         </p>
       ) : null}
 
-      {mudou ? <div className="animate-deslizar fixed inset-x-4 bottom-20 z-50 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold-light/30 bg-ink-3/95 px-5 py-4 shadow-2xl backdrop-blur md:bottom-6 md:left-[272px] md:right-10">
+      {mudou ? <div className="animate-deslizar fixed inset-x-4 bottom-[92px] z-50 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4 shadow-[0_16px_40px_-12px_rgba(33,25,35,0.35)] lg:bottom-6 lg:left-[304px] lg:right-10">
         <span className="text-[0.95rem] text-cream">Você tem alterações não salvas.</span>
         <div className="flex gap-3">
           <button type="button" className={BTN.secundario} onClick={() => setC(p.config)}>

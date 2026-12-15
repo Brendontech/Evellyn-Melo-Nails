@@ -10,7 +10,7 @@ import { BTN, Campo, Entrada, Selecao } from '../ui/campos'
 import Dialogo from '../ui/Dialogo'
 
 /** Novo agendamento feito pela Evellyn (cliente que chamou no WhatsApp, por exemplo) ou remarcação. */
-export default function FormAgendamento({ aberto, item, dataInicial, clienteInicial, aoFechar }) {
+export default function FormAgendamento({ aberto, item, dataInicial, horarioInicial, clienteInicial, aoFechar }) {
   return (
     <Dialogo
       aberto={aberto}
@@ -28,12 +28,12 @@ export default function FormAgendamento({ aberto, item, dataInicial, clienteInic
         </>
       }
     >
-      <Formulario item={item} dataInicial={dataInicial} clienteInicial={clienteInicial} aoFechar={aoFechar} />
+      <Formulario item={item} dataInicial={dataInicial} horarioInicial={horarioInicial} clienteInicial={clienteInicial} aoFechar={aoFechar} />
     </Dialogo>
   )
 }
 
-function Formulario({ item, dataInicial, clienteInicial, aoFechar }) {
+function Formulario({ item, dataInicial, horarioInicial, clienteInicial, aoFechar }) {
   const p = usePainel()
   const toast = useToast()
   const [clienteId, setClienteId] = useState(item?.clienteId ?? clienteInicial ?? '')
@@ -41,7 +41,7 @@ function Formulario({ item, dataInicial, clienteInicial, aoFechar }) {
   const [novaTel, setNovaTel] = useState('')
   const [procId, setProcId] = useState(item?.procedimentoId ?? p.procedimentos[0].id)
   const [data, setData] = useState(item?.data ?? (dataInicial && dataInicial >= hojeChave() ? dataInicial : hojeChave()))
-  const [horario, setHorario] = useState(item?.inicio ?? '')
+  const [horario, setHorario] = useState(item?.inicio ?? horarioInicial ?? '')
   const [outro, setOutro] = useState(false)
   const [obs, setObs] = useState(item?.obs ?? '')
   const [erro, setErro] = useState('')
@@ -100,7 +100,7 @@ function Formulario({ item, dataInicial, clienteInicial, aoFechar }) {
       </Campo>
 
       {clienteId === 'nova' ? (
-        <div className="grid gap-4 rounded-2xl border border-hair p-4">
+        <div className="grid gap-4 rounded-[16px] bg-ink p-4">
           <Campo rotulo="Nome" id="ag-nome">
             <Entrada id="ag-nome" value={novaNome} onChange={(e) => setNovaNome(e.target.value)} autoComplete="off" />
           </Campo>
@@ -142,7 +142,7 @@ function Formulario({ item, dataInicial, clienteInicial, aoFechar }) {
                 onClick={() => setHorario(h)}
                 aria-pressed={horario === h}
                 className={`min-h-[46px] rounded-xl border text-[0.98rem] font-semibold tabular-nums transition-colors ${
-                  horario === h ? 'border-gold-light bg-gold-light text-ink' : 'border-hair text-cream hover:border-cream/30'
+                  horario === h ? 'border-gold-light bg-gold-light text-white' : 'border-[#e3dad5] bg-white text-cream hover:border-gold-light/50'
                 }`}
               >
                 {h}
@@ -161,13 +161,13 @@ function Formulario({ item, dataInicial, clienteInicial, aoFechar }) {
         <Entrada id="ag-obs" value={obs} onChange={(e) => setObs(e.target.value)} placeholder="Ex.: quer decoração elaborada" />
       </Campo>
 
-      <div className="flex items-baseline justify-between rounded-2xl bg-cream/[0.04] px-5 py-4">
+      <div className="flex items-baseline justify-between rounded-[16px] bg-ink px-5 py-4">
         <span className="text-mute">Valor{noturno ? ' (com acréscimo após 18h)' : ''}</span>
         <span className="text-[1.3rem] font-semibold tabular-nums text-gold-light">{brl(valor)}</span>
       </div>
 
       {erro ? (
-        <p role="alert" className="m-0 font-semibold text-[#f0a8a8]">
+        <p role="alert" className="m-0 font-semibold text-[color:var(--erro)]">
           {erro}
         </p>
       ) : null}
@@ -177,7 +177,7 @@ function Formulario({ item, dataInicial, clienteInicial, aoFechar }) {
 
 function Aviso({ children }) {
   return (
-    <p className="m-0 flex items-start gap-3 rounded-xl border border-gold-light/30 bg-gold-light/[0.06] px-4 py-3 text-[0.92rem] text-gold-pale">
+    <p className="m-0 flex items-start gap-3 rounded-[14px] bg-[#fbf3e6] px-4 py-3 text-[0.92rem] text-[#7a5a2a]">
       <Warning size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
       {children}
     </p>

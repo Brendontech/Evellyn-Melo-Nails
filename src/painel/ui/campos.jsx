@@ -5,7 +5,7 @@ import { CaretDown } from '@phosphor-icons/react'
 export function Campo({ rotulo, id, ajuda, children }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-[0.92rem] font-semibold text-nude">
+      <label htmlFor={id} className="text-[0.88rem] font-semibold text-cream">
         {rotulo}
       </label>
       {children}
@@ -39,7 +39,7 @@ export function Interruptor({ id, ligado, onChange, rotulo, descricao }) {
       <span className="relative inline-flex shrink-0">
         <input id={id} type="checkbox" className="peer sr-only" checked={ligado} onChange={(e) => onChange(e.target.checked)} />
         <span className="h-7 w-12 rounded-full border border-hair bg-ink-3 transition-colors peer-checked:border-gold-light peer-checked:bg-gold-light peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold-light" />
-        <span className="absolute left-1 top-1 h-5 w-5 rounded-full bg-mute transition-transform peer-checked:translate-x-5 peer-checked:bg-ink" />
+        <span className="absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.25)] transition-transform peer-checked:translate-x-5" />
       </span>
     </label>
   )
@@ -50,5 +50,5 @@ export const BTN = {
   primario: 'btn-primario min-h-[48px] px-5',
   secundario: 'btn-secundario min-h-[48px] px-5',
   perigo:
-    'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#e58b8b]/40 px-5 font-semibold text-[#f0a8a8] transition-colors hover:bg-[#e58b8b]/10',
+    'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-[#e58b8b]/50 px-5 font-semibold text-[color:var(--erro)] transition-colors hover:bg-[#e58b8b]/10',
 }

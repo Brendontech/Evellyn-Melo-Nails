@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowSquareOut, ArrowCounterClockwise, CalendarDots, Clock, Tag, UsersThree } from '@phosphor-icons/react'
+import { ArrowCounterClockwise, ArrowSquareOut, CalendarDots, Clock, Tag, UsersThree } from '@phosphor-icons/react'
 import { ToastProvider, useToast } from '../components/ui/Toast'
 import Logo from '../components/ui/Logo'
 import { PainelProvider, usePainel } from './store'
@@ -40,34 +40,40 @@ function Conteudo() {
   const { View } = SECOES.find((s) => s.id === secao)
 
   return (
-    <div className="min-h-svh md:grid md:grid-cols-[248px_1fr] md:bg-[linear-gradient(to_right,#281e2b_248px,transparent_248px)]">
+    <div className="min-h-svh lg:grid lg:grid-cols-[264px_1fr]">
       {/* barra lateral (computador) */}
-      <aside className="sticky top-0 hidden h-svh flex-col border-r border-hair bg-ink-2 px-4 py-6 md:flex">
+      <aside className="sticky top-0 hidden h-svh flex-col border-r border-hair bg-white px-5 py-7 lg:flex">
         <div className="flex items-center gap-3 px-2">
-          <Logo className="w-9" />
+          <Logo className="w-9" alt="" />
           <div className="leading-tight">
-            <p className="m-0 font-serif text-[1.05rem] tracking-[0.12em] text-gold-light">UNIVERSE</p>
-            <p className="m-0 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-mute">Painel</p>
+            <p className="m-0 font-serif text-[1.25rem] font-semibold text-cream">Universe Nails</p>
+            <p className="m-0 text-[0.8rem] text-mute">Painel da Evellyn</p>
           </div>
         </div>
         <nav className="mt-10 flex flex-col gap-1" aria-label="Seções do painel">
-          {SECOES.map(({ id, nome, Icone }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => ir(id)}
-              aria-current={secao === id ? 'page' : undefined}
-              className={`flex min-h-[48px] items-center gap-3 rounded-xl px-3 text-left text-[1rem] font-semibold transition-colors ${
-                secao === id ? 'bg-cream/[0.08] text-cream' : 'text-mute hover:bg-cream/[0.04] hover:text-cream'
-              }`}
-            >
-              <Icone size={22} weight={secao === id ? 'fill' : 'regular'} className={secao === id ? 'text-gold-light' : ''} aria-hidden="true" />
-              {nome}
-            </button>
-          ))}
+          {SECOES.map(({ id, nome, Icone }) => {
+            const ativo = secao === id
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => ir(id)}
+                aria-current={ativo ? 'page' : undefined}
+                className={`flex min-h-[48px] items-center gap-3 rounded-[14px] px-3.5 text-left text-[0.98rem] font-semibold transition-colors ${
+                  ativo ? 'bg-[#efe7f1] text-gold-light' : 'text-mute hover:bg-ink hover:text-cream'
+                }`}
+              >
+                <Icone size={22} weight={ativo ? 'fill' : 'regular'} aria-hidden="true" />
+                {nome}
+              </button>
+            )
+          })}
         </nav>
-        <div className="mt-auto flex flex-col gap-1 border-t border-hair pt-4">
-          <a href="../" className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-[0.92rem] text-mute no-underline hover:text-cream">
+        <div className="mt-auto flex flex-col gap-1">
+          <p className="m-0 mb-3 rounded-[14px] bg-ink px-3.5 py-3 text-[0.82rem] leading-snug text-mute">
+            Modelo para aprovação. Os dados são de exemplo e ficam só neste navegador.
+          </p>
+          <a href="../" className="flex min-h-[44px] items-center gap-3 rounded-[14px] px-3.5 text-[0.92rem] font-medium text-mute no-underline hover:text-cream">
             <ArrowSquareOut size={18} aria-hidden="true" /> Ver o site
           </a>
           <button
@@ -76,46 +82,45 @@ function Conteudo() {
               despachar({ tipo: 'restaurar' })
               toast('Dados de exemplo restaurados')
             }}
-            className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-left text-[0.92rem] text-mute hover:text-cream"
+            className="flex min-h-[44px] items-center gap-3 rounded-[14px] px-3.5 text-left text-[0.92rem] font-medium text-mute hover:text-cream"
           >
             <ArrowCounterClockwise size={18} aria-hidden="true" /> Restaurar exemplo
           </button>
         </div>
       </aside>
 
-      <div className="min-w-0 pb-28 md:pb-12">
-        {/* topo (celular) */}
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-hair bg-ink/95 px-5 backdrop-blur md:hidden">
-          <Logo className="w-8" />
-          <p className="m-0 font-serif text-[1.05rem] tracking-[0.12em] text-gold-light">PAINEL</p>
-          <a href="../" className="ml-auto inline-flex min-h-[44px] items-center gap-2 text-[0.9rem] text-mute no-underline">
-            Ver o site <ArrowSquareOut size={16} aria-hidden="true" />
-          </a>
-        </header>
-
-        <p className="m-0 border-b border-hair bg-lavanda/10 px-5 py-2.5 text-center text-[0.85rem] text-nude md:px-10">
-          Modelo para aprovação: os dados são de exemplo e as mudanças ficam só neste navegador.
+      <div className="min-w-0 pb-32 lg:pb-14">
+        {/* faixa de aviso (celular) */}
+        <p className="m-0 bg-gold-light px-5 py-2 text-center text-[0.78rem] font-medium text-white/90 lg:hidden">
+          Modelo de demonstração · dados de exemplo
         </p>
-
-        <main className="mx-auto w-full max-w-[1240px] px-5 pt-7 md:px-10 md:pt-10">
+        <main className="mx-auto w-full max-w-[1180px] px-4 pt-5 sm:px-6 lg:px-10 lg:pt-10">
           <View />
         </main>
       </div>
 
       {/* abas de baixo (celular) */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-hair bg-ink-2/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden" aria-label="Seções do painel">
-        {SECOES.map(({ id, nome, Icone }) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => ir(id)}
-            aria-current={secao === id ? 'page' : undefined}
-            className={`flex min-h-[64px] flex-col items-center justify-center gap-1 text-[0.78rem] font-semibold ${secao === id ? 'text-gold-light' : 'text-mute'}`}
-          >
-            <Icone size={24} weight={secao === id ? 'fill' : 'regular'} aria-hidden="true" />
-            {nome}
-          </button>
-        ))}
+      <nav
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-hair bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur-lg lg:hidden"
+        aria-label="Seções do painel"
+      >
+        {SECOES.map(({ id, nome, Icone }) => {
+          const ativo = secao === id
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => ir(id)}
+              aria-current={ativo ? 'page' : undefined}
+              className={`flex min-h-[56px] flex-col items-center justify-center gap-1 text-[0.75rem] font-semibold transition-colors ${ativo ? 'text-gold-light' : 'text-mute'}`}
+            >
+              <span className={`grid h-8 w-14 place-items-center rounded-full transition-colors ${ativo ? 'bg-[#efe7f1]' : ''}`}>
+                <Icone size={22} weight={ativo ? 'fill' : 'regular'} aria-hidden="true" />
+              </span>
+              {nome}
+            </button>
+          )
+        })}
       </nav>
     </div>
   )

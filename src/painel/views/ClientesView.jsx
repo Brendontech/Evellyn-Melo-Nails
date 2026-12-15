@@ -3,7 +3,7 @@ import { CaretRight, MagnifyingGlass, Plus, WhatsappLogo } from '@phosphor-icons
 import { useToast } from '../../components/ui/Toast'
 import { brl, dataCurta, mascaraTelefone } from '../../lib/format'
 import { usePainel } from '../store'
-import { deChave, hojeChave, linkWhatsApp, STATUS } from '../util'
+import { deChave, hojeChave, iniciais, linkWhatsApp, STATUS } from '../util'
 import { BTN, Campo, Entrada } from '../ui/campos'
 import Dialogo from '../ui/Dialogo'
 import FormAgendamento from './FormAgendamento'
@@ -30,19 +30,29 @@ export default function ClientesView() {
       .sort((a, b) => a.nome.localeCompare(b.nome))
   }, [p, busca])
 
+  const grupos = useMemo(() => {
+    const m = new Map()
+    for (const c of lista) {
+      const l = normalizar(c.nome)[0].toUpperCase()
+      if (!m.has(l)) m.set(l, [])
+      m.get(l).push(c)
+    }
+    return [...m.entries()]
+  }, [lista])
+
   return (
     <>
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="rotulo m-0">Clientes</p>
-          <h1 className="m-0 mt-2 font-serif text-[clamp(1.6rem,3vw,2.1rem)] font-medium tracking-[0.02em]">{p.clientes.length} clientes</h1>
+          <p className="m-0 text-[0.92rem] text-mute">{p.clientes.length} cadastradas</p>
+          <h1 className="p-titulo mt-1">Clientes</h1>
         </div>
-        <button type="button" className={BTN.primario} onClick={() => setAberta('nova')}>
-          <Plus size={18} weight="bold" aria-hidden="true" /> Nova cliente
+        <button type="button" className="btn-primario min-h-[46px]! px-4 sm:px-5" onClick={() => setAberta('nova')}>
+          <Plus size={18} weight="bold" aria-hidden="true" /> Nova
         </button>
       </div>
 
-      <div className="relative mt-8 max-w-md">
+      <div className="relative mt-5">
         <label htmlFor="busca" className="sr-only">
           Buscar cliente
         </label>
@@ -50,41 +60,43 @@ export default function ClientesView() {
         <input id="busca" type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar por nome ou telefone" className="p-input pl-12" />
       </div>
 
-      <div className="p-cartao mt-5 overflow-hidden">
-        {/* cabeçalho só no computador */}
-        <div className="hidden grid-cols-[1.6fr_1fr_0.8fr_0.8fr_0.9fr_24px] gap-4 border-b border-hair px-6 py-3 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-mute lg:grid">
-          <span>Nome</span>
-          <span>WhatsApp</span>
-          <span>Atendimentos</span>
-          <span>Último</span>
-          <span>Total gasto</span>
-          <span />
-        </div>
-        <ul className="m-0 list-none divide-y divide-hair p-0">
-          {lista.map((c) => (
-            <li key={c.id}>
-              <button
-                type="button"
-                onClick={() => setAberta(c.id)}
-                className="grid w-full grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-5 py-4 text-left transition-colors hover:bg-cream/[0.03] lg:grid-cols-[1.6fr_1fr_0.8fr_0.8fr_0.9fr_24px] lg:px-6"
-              >
-                <span className="min-w-0">
-                  <span className="block truncate font-semibold text-cream">{c.nome}</span>
-                  <span className="block text-[0.88rem] text-mute lg:hidden">
-                    {c.feitos} atendimentos · {c.proximo ? `próximo ${dataCurta(deChave(c.proximo))}` : c.ultimo ? `último ${dataCurta(deChave(c.ultimo))}` : 'sem histórico'}
-                  </span>
-                  {c.proximo ? <span className="hidden text-[0.85rem] text-gold-light lg:block">Próximo: {dataCurta(deChave(c.proximo))}</span> : null}
-                </span>
-                <span className="hidden tabular-nums text-mute lg:block">{c.telefone}</span>
-                <span className="hidden tabular-nums text-cream lg:block">{c.feitos}</span>
-                <span className="hidden tabular-nums text-mute lg:block">{c.ultimo ? dataCurta(deChave(c.ultimo)) : '—'}</span>
-                <span className="hidden tabular-nums text-cream lg:block">{brl(c.total)}</span>
-                <CaretRight size={18} className="text-mute" aria-hidden="true" />
-              </button>
-            </li>
-          ))}
-          {lista.length === 0 ? <li className="px-6 py-8 text-mute">Nenhuma cliente encontrada.</li> : null}
-        </ul>
+      {lista.length === 0 ? <p className="mt-8 text-center text-mute">Nenhuma cliente encontrada.</p> : null}
+
+      <div className="mt-5 flex flex-col gap-5">
+        {grupos.map(([letra, itens]) => (
+          <section key={letra} className="entra">
+            <h2 className="m-0 mb-2 px-1 text-[0.8rem] font-bold text-mute">{letra}</h2>
+            <ul className="p-cartao m-0 list-none divide-y divide-hair overflow-hidden p-0">
+              {itens.map((c) => (
+                <li key={c.id}>
+                  <button type="button" onClick={() => setAberta(c.id)} className="flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition-colors hover:bg-ink sm:px-5">
+                    <span className="p-avatar h-11 w-11 text-[0.88rem]" aria-hidden="true">
+                      {iniciais(c.nome)}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-semibold text-cream">{c.nome}</span>
+                      <span className="block truncate text-[0.86rem] text-mute">
+                        {c.proximo ? (
+                          <span className="font-semibold text-gold-light">Próximo {dataCurta(deChave(c.proximo))}</span>
+                        ) : c.ultimo ? (
+                          `Última vez ${dataCurta(deChave(c.ultimo))}`
+                        ) : (
+                          'Sem atendimentos'
+                        )}
+                        {c.feitos ? ` · ${c.feitos} ${c.feitos === 1 ? 'visita' : 'visitas'}` : ''}
+                      </span>
+                    </span>
+                    <span className="hidden text-right sm:block">
+                      <span className="block font-bold tabular-nums text-cream">{brl(c.total).replace(',00', '')}</span>
+                      <span className="block text-[0.78rem] text-mute">total</span>
+                    </span>
+                    <CaretRight size={18} className="shrink-0 text-mute" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
 
       <FichaCliente
@@ -158,7 +170,7 @@ function Ficha({ c, aoFechar }) {
           <textarea id="cl-obs" value={obs} onChange={(e) => setObs(e.target.value)} rows={3} className="p-input py-3" />
         </Campo>
         {erro ? (
-          <p role="alert" className="m-0 font-semibold text-[#f0a8a8]">
+          <p role="alert" className="m-0 font-semibold text-[color:var(--erro)]">
             {erro}
           </p>
         ) : null}

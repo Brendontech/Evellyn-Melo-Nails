@@ -58,7 +58,7 @@ export default function DetalheAgendamento({ id, aoFechar, remarcar }) {
               <button type="button" className={`${BTN.secundario} flex-1`} onClick={() => remarcar(ag)}>
                 Remarcar
               </button>
-              <button type="button" className="min-h-[48px] w-full text-[0.95rem] font-semibold text-[#f0a8a8] underline-offset-4 hover:underline" onClick={() => setConfirmaCancelar(true)}>
+              <button type="button" className="min-h-[44px] w-full text-[0.92rem] font-semibold text-[color:var(--erro)] underline-offset-4 hover:underline" onClick={() => setConfirmaCancelar(true)}>
                 Cancelar horário
               </button>
             </>
@@ -85,7 +85,7 @@ export default function DetalheAgendamento({ id, aoFechar, remarcar }) {
             </Linha>
           </dl>
 
-          <div className="p-cartao bg-ink-3/50 px-5 py-4">
+          <div className="rounded-[16px] bg-ink px-5 py-4">
             <div className="flex items-baseline justify-between gap-4">
               <span className="font-semibold text-cream">{proc?.nome}</span>
               <span className="text-[1.2rem] font-semibold tabular-nums text-gold-light">{brl(ag.valor)}</span>
@@ -94,7 +94,7 @@ export default function DetalheAgendamento({ id, aoFechar, remarcar }) {
           </div>
 
           <div>
-            <p className="m-0 text-[0.92rem] font-semibold text-nude">WhatsApp</p>
+            <p className="m-0 text-[0.88rem] font-semibold text-mute">WhatsApp</p>
             <p className="m-0 mt-1 text-[1.05rem] tabular-nums text-cream">{cliente?.telefone}</p>
             <a href={linkWhatsApp(cliente?.telefone ?? '', mensagem)} target="_blank" rel="noreferrer" className={`${BTN.secundario} mt-3 w-full no-underline`}>
               <WhatsappLogo size={20} aria-hidden="true" /> Chamar no WhatsApp
@@ -109,7 +109,7 @@ export default function DetalheAgendamento({ id, aoFechar, remarcar }) {
 function Linha({ icone, rotulo, children }) {
   return (
     <div className="flex items-center gap-4">
-      <span className="grid h-11 w-11 place-items-center rounded-full bg-cream/[0.06] text-gold-light" aria-hidden="true">
+      <span className="grid h-11 w-11 place-items-center rounded-full bg-ink text-gold-light" aria-hidden="true">
         {icone}
       </span>
       <div>

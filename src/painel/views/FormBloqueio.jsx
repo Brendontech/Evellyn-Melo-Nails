@@ -74,12 +74,12 @@ function Formulario({ dataInicial, aoFechar }) {
         <Entrada id="bl-motivo" value={motivo} onChange={(e) => setMotivo(e.target.value)} placeholder="Ex.: médico, compromisso" />
       </Campo>
       {conflitos.length ? (
-        <p className="m-0 rounded-xl border border-gold-light/30 bg-gold-light/[0.06] px-4 py-3 text-[0.92rem] text-gold-pale">
+        <p className="m-0 rounded-[14px] bg-[#fbf3e6] px-4 py-3 text-[0.92rem] text-[#7a5a2a]">
           Já existe {conflitos.length === 1 ? '1 cliente marcada' : `${conflitos.length} clientes marcadas`} nesse período. O bloqueio não cancela esses horários: remarque pela agenda, se precisar.
         </p>
       ) : null}
       {erro ? (
-        <p role="alert" className="m-0 font-semibold text-[#f0a8a8]">
+        <p role="alert" className="m-0 font-semibold text-[color:var(--erro)]">
           {erro}
         </p>
       ) : null}

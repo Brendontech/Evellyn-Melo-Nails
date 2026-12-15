@@ -23,18 +23,18 @@ export default function PrecosView() {
     <>
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="rotulo m-0">Preços</p>
-          <h1 className="m-0 mt-2 font-serif text-[clamp(1.6rem,3vw,2.1rem)] font-medium tracking-[0.02em]">Procedimentos e valores</h1>
-          <p className="m-0 mt-2 max-w-[56ch] text-mute">O que você mudar aqui aparece no site e vale para os próximos agendamentos. Horários já marcados mantêm o valor combinado.</p>
+          <p className="m-0 text-[0.92rem] text-mute">Valores e tempo de cada procedimento</p>
+          <h1 className="p-titulo mt-1">Preços</h1>
+          <p className="m-0 mt-3 max-w-[56ch] text-[0.92rem] text-mute">O que você mudar aqui aparece no site e vale para os próximos agendamentos. Horários já marcados mantêm o valor combinado.</p>
         </div>
       </div>
 
-      <section className="p-cartao mt-8 overflow-hidden">
+      <section className="p-cartao mt-6 overflow-hidden">
         <h2 className="m-0 border-b border-hair px-5 py-4 text-[1.05rem] font-semibold sm:px-6">Procedimentos</h2>
         <ul className="m-0 list-none divide-y divide-hair p-0">
           {procs.map((x, i) => (
-            <li key={x.id} className="grid gap-4 px-5 py-5 sm:grid-cols-[1fr_150px_150px] sm:items-center sm:px-6">
-              <span className="font-semibold text-cream">{x.nome}</span>
+            <li key={x.id} className="grid grid-cols-2 gap-x-3 gap-y-3 px-5 py-4 sm:grid-cols-[1fr_150px_150px] sm:items-center sm:px-6">
+              <span className="col-span-2 font-semibold text-cream sm:col-span-1">{x.nome}</span>
               <label className="flex flex-col gap-1.5">
                 <span className="text-[0.82rem] text-mute">Tempo</span>
                 <select
@@ -84,7 +84,7 @@ export default function PrecosView() {
       </section>
 
       {/* barra de salvar fica presa embaixo quando há mudança */}
-      {mudou ? <div className="animate-deslizar fixed inset-x-4 bottom-20 z-50 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold-light/30 bg-ink-3/95 px-5 py-4 shadow-2xl backdrop-blur md:bottom-6 md:left-[272px] md:right-10">
+      {mudou ? <div className="animate-deslizar fixed inset-x-4 bottom-[92px] z-50 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4 shadow-[0_16px_40px_-12px_rgba(33,25,35,0.35)] lg:bottom-6 lg:left-[304px] lg:right-10">
         <span className="text-[0.95rem] text-cream">Você tem alterações não salvas.</span>
         <div className="flex gap-3">
           <button type="button" className={BTN.secundario} onClick={() => { setProcs(p.procedimentos); setAdic(p.adicionais) }}>
