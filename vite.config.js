@@ -17,8 +17,12 @@ const barraNoPainel = () => {
   }
   return {
     name: 'barra-no-painel',
-    configureServer: (server) => server.middlewares.use(redirecionar),
-    configurePreviewServer: (server) => server.middlewares.use(redirecionar),
+    configureServer(server) {
+      server.middlewares.use(redirecionar)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(redirecionar)
+    },
   }
 }
 
